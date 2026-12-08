@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 230" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="0.5" y="0.5" width="799" height="229" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Left: raw data chips -->
+  <text x="140" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412" letter-spacing="1.5">DATA — RAW FACTS</text>
+  <g font-size="12.5" fill="#334155">
+    <rect x="35" y="52" width="210" height="34" rx="9" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="140" y="74" text-anchor="middle">Student no. “2024-0117”</text>
+    <rect x="35" y="96" width="210" height="34" rx="9" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="140" y="118" text-anchor="middle">Program “BSBA”</text>
+    <rect x="35" y="140" width="210" height="34" rx="9" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="140" y="162" text-anchor="middle">Submitted “Aug 10, 8:02 AM”</text>
+  </g>
+  <text x="140" y="205" text-anchor="middle" font-size="11" fill="#78716c">Recorded facts, by themselves</text>
+
+  <!-- Middle arrow -->
+  <defs>
+    <marker id="arr-dvi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+    </marker>
+  </defs>
+  <line x1="275" y1="115" x2="360" y2="115" stroke="#f97316" stroke-width="2.5" marker-end="url(#arr-dvi)"/>
+  <text x="317" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">organize &amp; process</text>
+  <text x="317" y="136" text-anchor="middle" font-size="11" fill="#78716c">to answer a question</text>
+
+  <!-- Right: information card -->
+  <text x="585" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412" letter-spacing="1.5">INFORMATION — ANSWERS A QUESTION</text>
+  <rect x="390" y="52" width="390" height="122" rx="12" fill="#fff7ed" stroke="#fb923c"/>
+  <circle cx="416" cy="80" r="10" fill="#f97316"/>
+  <text x="416" y="84.5" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">?</text>
+  <text x="434" y="76" font-size="12.5" font-weight="600" fill="#7c2d12">Student asks:</text>
+  <text x="434" y="93" font-size="12.5" fill="#334155">“Did the university receive my application?”</text>
+  <line x1="406" y1="108" x2="764" y2="108" stroke="#fed7aa"/>
+  <circle cx="416" cy="132" r="10" fill="#10b981"/>
+  <path d="M 411.5 132 l 3 3 l 6 -6" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="434" y="128" font-size="12.5" font-weight="600" fill="#065f46">Portal replies:</text>
+  <text x="434" y="145" font-size="12.5" fill="#334155">“Application received on August 10.”</text>
+  <text x="585" y="205" text-anchor="middle" font-size="11" fill="#78716c">Organized data that answers the student’s question</text>
+</svg>

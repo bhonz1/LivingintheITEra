@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="0.5" y="0.5" width="799" height="239" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <defs>
+    <marker id="arr-pc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+    </marker>
+    <marker id="arr-pc-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a8a29e"/>
+    </marker>
+  </defs>
+
+  <!-- Feedback arc: Storage supports Processing -->
+  <path d="M 505 84 C 505 34, 305 34, 305 80" fill="none" stroke="#a8a29e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-pc-d)"/>
+  <text x="405" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="#78716c">Storage also feeds processing — records are read while checking new data</text>
+
+  <!-- Arrows between boxes -->
+  <line x1="186" y1="127" x2="224" y2="127" stroke="#f97316" stroke-width="2.5" marker-end="url(#arr-pc)"/>
+  <line x1="386" y1="127" x2="424" y2="127" stroke="#f97316" stroke-width="2.5" marker-end="url(#arr-pc)"/>
+  <line x1="586" y1="127" x2="624" y2="127" stroke="#f97316" stroke-width="2.5" marker-end="url(#arr-pc)"/>
+
+  <!-- Boxes -->
+  <g>
+    <rect x="36" y="84" width="150" height="86" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="111" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">INPUT</text>
+    <text x="111" y="144" text-anchor="middle" font-size="10.5" fill="#57534e">data entered</text>
+
+    <rect x="236" y="84" width="150" height="86" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="311" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">PROCESSING</text>
+    <text x="311" y="144" text-anchor="middle" font-size="10.5" fill="#57534e">checks &amp; calculates</text>
+
+    <rect x="436" y="84" width="150" height="86" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="511" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">STORAGE</text>
+    <text x="511" y="144" text-anchor="middle" font-size="10.5" fill="#57534e">saves &amp; reads records</text>
+
+    <rect x="636" y="84" width="150" height="86" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="711" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">OUTPUT</text>
+    <text x="711" y="144" text-anchor="middle" font-size="10.5" fill="#57534e">result shown to user</text>
+  </g>
+
+  <!-- Example strip -->
+  <rect x="36" y="190" width="750" height="30" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="411" y="209" text-anchor="middle" font-size="11.5" fill="#57534e">
+    <tspan font-weight="700" fill="#9a3412">Enrollment example:</tspan> student number &amp; program → portal checks the record → submission saved with reference no. → confirmation shown
+  </text>
+</svg>
