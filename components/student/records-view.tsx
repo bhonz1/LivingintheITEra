@@ -4,6 +4,7 @@ import {
   ClipboardList,
   FileText,
   Loader2,
+  Puzzle,
   ScrollText,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -17,6 +18,17 @@ interface ProgressRecord {
   score: number | null;
   completed_at: string | null;
   chapter_title: string;
+}
+
+interface StudentActivity {
+  id: number;
+  chapter_id: number;
+  chapter_title: string;
+  activity_code: string;
+  title: string;
+  total_score: number | null;
+  my_score: number | null;
+  my_recorded_at: string | null;
 }
 
 const formatDateTime = (value: string | null) =>
@@ -38,6 +50,7 @@ const thStyle: React.CSSProperties = {
 
 export function RecordsView() {
   const [records, setRecords] = useState<ProgressRecord[]>([]);
+  const [activities, setActivities] = useState<StudentActivity[]>([]);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState<string | null>(null);
 
@@ -57,11 +70,26 @@ export function RecordsView() {
 
   useEffect(() => {
     load();
+    (async () => {
+      try {
+        const response = await fetch("/api/student-activities", { cache: "no-store" });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) return;
+        setActivities(result.activities ?? []);
+      } catch {
+        /* activity results unavailable */
+      }
+    })();
   }, []);
 
   const essayResults = useMemo(
     () => records.filter((r) => r.essay_answer || r.score !== null),
     [records],
+  );
+
+  const activityResults = useMemo(
+    () => activities.filter((a) => a.my_recorded_at !== null || a.my_score !== null),
+    [activities],
   );
 
   return (
@@ -177,6 +205,114 @@ export function RecordsView() {
                     </tr>
                   );
                 })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {/* Activity Results */}
+      <section className="portal-card p-0 overflow-hidden">
+        <div className="d-flex align-items-center gap-3 p-4 border-bottom portal-border">
+          <span className="icon-tile" style={{ width: "2.5rem", height: "2.5rem" }}>
+            <Puzzle size={18} />
+          </span>
+          <div>
+            <h2 className="fs-6 fw-bold text-portal mb-0">Activity Results</h2>
+            <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
+              Scores from chapter activities you have submitted.
+            </p>
+          </div>
+        </div>
+
+        {activityResults.length === 0 ? (
+          <div className="table-responsive">
+            <table className="table align-middle mb-0">
+              <thead>
+                <tr>
+                  {["Chapter", "Activity", "Score", "Submitted"].map((head) => (
+                    <th key={head} className="text-portal-faint fw-semibold px-4 py-3" style={thStyle}>
+                      {head}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colSpan={4} className="px-4 py-5 text-center">
+                    <span className="icon-tile mx-auto" style={{ width: "2.5rem", height: "2.5rem" }}>
+                      <Puzzle size={18} />
+                    </span>
+                    <p className="text-portal-soft small mt-3 mb-0">
+                      No activity results yet. Submit an activity to see it here.
+                    </p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="table-responsive">
+            <table className="table align-middle mb-0">
+              <thead>
+                <tr>
+                  {["Chapter", "Activity", "Score", "Submitted"].map((head) => (
+                    <th key={head} className="text-portal-faint fw-semibold px-4 py-3" style={thStyle}>
+                      {head}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {activityResults.map((activity) => (
+                  <tr key={activity.id} className="border-top portal-border">
+                    <td className="px-4 py-3">
+                      <span
+                        className="d-inline-block rounded-pill px-2 fw-bold"
+                        style={{
+                          fontSize: "0.625rem",
+                          background: "var(--portal-primary-soft)",
+                          color: "var(--portal-primary-dark)",
+                          border: "1px solid var(--portal-primary-soft-border)",
+                        }}
+                      >
+                        Ch {String(activity.chapter_id).padStart(2, "0")}
+                      </span>
+                      <p className="text-portal-soft mb-0 mt-1" style={{ fontSize: "0.75rem" }}>
+                        {activity.chapter_title}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="fw-semibold text-portal small mb-0">{activity.title}</p>
+                      <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
+                        {activity.activity_code}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3">
+                      {activity.my_score !== null ? (
+                        <span className="fw-bold text-portal" style={{ fontSize: "0.875rem" }}>
+                          {activity.my_score}
+                          {activity.total_score != null ? ` / ${activity.total_score}` : ""}
+                        </span>
+                      ) : (
+                        <span
+                          className="d-inline-block rounded-pill px-2 fw-bold"
+                          style={{
+                            fontSize: "0.625rem",
+                            background: "var(--portal-muted)",
+                            color: "var(--portal-text-faint)",
+                            border: "1px solid var(--portal-border)",
+                          }}
+                        >
+                          Pending
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-portal-soft" style={{ fontSize: "0.8125rem" }}>
+                      {formatDateTime(activity.my_recorded_at)}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

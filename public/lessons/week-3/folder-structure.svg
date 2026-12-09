@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="0.5" y="0.5" width="799" height="279" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Root folder -->
+  <rect x="36" y="48" width="252" height="38" rx="10" fill="#f97316"/>
+  <text x="162" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Campus_Cafe_Project/</text>
+
+  <!-- Tree trunk -->
+  <line x1="72" y1="86" x2="72" y2="259" stroke="#fb923c" stroke-width="1.5"/>
+
+  <!-- Tree stubs + child folders -->
+  <line x1="72" y1="114" x2="110" y2="114" stroke="#fb923c" stroke-width="1.5"/>
+  <rect x="110" y="100" width="316" height="28" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="124" y="118" font-size="11" font-weight="600" fill="#9a3412">01_Business_Plan/</text>
+
+  <line x1="72" y1="150" x2="110" y2="150" stroke="#fb923c" stroke-width="1.5"/>
+  <rect x="110" y="136" width="316" height="28" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="124" y="154" font-size="11" font-weight="600" fill="#9a3412">02_Financial_Records/</text>
+
+  <line x1="72" y1="186" x2="110" y2="186" stroke="#fb923c" stroke-width="1.5"/>
+  <rect x="110" y="172" width="316" height="28" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="124" y="190" font-size="11" font-weight="600" fill="#9a3412">03_Marketing_Materials/</text>
+
+  <line x1="72" y1="222" x2="110" y2="222" stroke="#fb923c" stroke-width="1.5"/>
+  <rect x="110" y="208" width="316" height="28" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="124" y="226" font-size="11" font-weight="600" fill="#9a3412">04_Presentations/</text>
+
+  <line x1="72" y1="258" x2="110" y2="258" stroke="#fb923c" stroke-width="1.5"/>
+  <rect x="110" y="244" width="316" height="28" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="124" y="262" font-size="11" font-weight="600" fill="#9a3412">05_Reference_Materials/</text>
+
+  <!-- Right-side notes -->
+  <rect x="470" y="100" width="294" height="80" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="484" y="124" font-size="11" font-weight="700" fill="#334155">Numbered prefixes</text>
+  <text x="484" y="142" font-size="10.5" fill="#57534e">Keep folders sorted in a fixed,</text>
+  <text x="484" y="158" font-size="10.5" fill="#57534e">predictable order.</text>
+
+  <rect x="470" y="192" width="294" height="80" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="484" y="216" font-size="11" font-weight="700" fill="#334155">Group by retrieval</text>
+  <text x="484" y="234" font-size="10.5" fill="#57534e">Organize by how people will</text>
+  <text x="484" y="250" font-size="10.5" fill="#57534e">find and use the files.</text>
+</svg>

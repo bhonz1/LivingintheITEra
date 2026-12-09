@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="0.5" y="0.5" width="799" height="239" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text x="400" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#78716c" letter-spacing="1.5">PROJECT_DOCUMENT_DATE_VERSION.EXTENSION</text>
+
+  <!-- Filename, colored by part -->
+  <text x="400" y="108" text-anchor="middle" font-size="18" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <tspan fill="#9a3412">CampusCafe</tspan><tspan fill="#a8a29e">_</tspan><tspan fill="#1d4ed8">Budget</tspan><tspan fill="#a8a29e">_</tspan><tspan fill="#047857">2026-12-09</tspan><tspan fill="#a8a29e">_</tspan><tspan fill="#7c3aed">v01</tspan><tspan fill="#57534e">.xlsx</tspan>
+  </text>
+
+  <!-- Under-brackets + labels (x positions measured for 18px monospace) -->
+  <g stroke-width="1.5">
+    <line x1="213" y1="122" x2="315" y2="122" stroke="#9a3412"/>
+    <line x1="213" y1="122" x2="213" y2="118" stroke="#9a3412"/>
+    <line x1="315" y1="122" x2="315" y2="118" stroke="#9a3412"/>
+
+    <line x1="326" y1="122" x2="387" y2="122" stroke="#1d4ed8"/>
+    <line x1="326" y1="122" x2="326" y2="118" stroke="#1d4ed8"/>
+    <line x1="387" y1="122" x2="387" y2="118" stroke="#1d4ed8"/>
+
+    <line x1="398" y1="122" x2="500" y2="122" stroke="#047857"/>
+    <line x1="398" y1="122" x2="398" y2="118" stroke="#047857"/>
+    <line x1="500" y1="122" x2="500" y2="118" stroke="#047857"/>
+
+    <line x1="511" y1="122" x2="541" y2="122" stroke="#7c3aed"/>
+    <line x1="511" y1="122" x2="511" y2="118" stroke="#7c3aed"/>
+    <line x1="541" y1="122" x2="541" y2="118" stroke="#7c3aed"/>
+
+    <line x1="542" y1="122" x2="593" y2="122" stroke="#57534e"/>
+    <line x1="542" y1="122" x2="542" y2="118" stroke="#57534e"/>
+    <line x1="593" y1="122" x2="593" y2="118" stroke="#57534e"/>
+  </g>
+
+  <text x="264" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">PROJECT</text>
+  <text x="356" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">DOCUMENT</text>
+  <text x="449" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">DATE</text>
+  <text x="526" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">VERSION</text>
+  <text x="567" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#57534e">EXT</text>
+
+  <!-- Bottom strip -->
+  <rect x="36" y="180" width="728" height="26" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="400" y="197" text-anchor="middle" font-size="11" fill="#57534e">
+    <tspan font-weight="700" fill="#9a3412">Renaming is not converting</tspan> — Report.docx → Report.pdf needs the app's export or save function
+  </text>
+</svg>

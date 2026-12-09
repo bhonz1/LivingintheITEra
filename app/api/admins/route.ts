@@ -32,7 +32,7 @@ export async function GET() {
     const supabase = getAdminClient();
     const { data, error } = await supabase
       .from("admins")
-      .select("id, username, email, is_active, last_login, created_at, updated_at")
+      .select("id, username, email, is_active, superadmin, access_level, last_login, created_at, updated_at")
       .order("id", { ascending: true });
     if (error) throw error;
     return NextResponse.json({ admins: data ?? [] });
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
-  let body: { username?: string; password?: string; email?: string };
+  let body: { username?: string; password?: string; email?: string; accessLevel?: string[]; superadmin?: boolean };
   try {
     body = await request.json();
   } catch {
@@ -60,6 +60,9 @@ export async function POST(request: Request) {
   const username = body.username?.trim();
   const password = body.password;
   const email = body.email?.trim() || null;
+  const accessLevel = Array.isArray(body.accessLevel)
+    ? body.accessLevel.filter((v): v is string => typeof v === "string" && v.trim().length > 0).map((v) => v.trim())
+    : [];
 
   if (!username || !password) {
     return NextResponse.json({ error: "Username and password are required." }, { status: 400 });
@@ -70,12 +73,21 @@ export async function POST(request: Request) {
 
   try {
     const supabase = getAdminClient();
+    const { data: requester } = await supabase
+      .from("admins")
+      .select("superadmin")
+      .eq("id", session.id)
+      .maybeSingle();
+    const requesterIsSuper = requester?.superadmin === true;
+
     const { data, error } = await supabase
       .from("admins")
       .insert({
         username,
         email,
         is_active: true,
+        access_level: accessLevel,
+        superadmin: requesterIsSuper && body.superadmin === true,
         password_hash: await bcrypt.hash(password, 10),
       })
       .select("id")

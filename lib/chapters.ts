@@ -215,6 +215,12 @@ const chapter2Lessons: Lesson[] = [
         text: "enter data and instructions into a computer. Output devices present the results of processing.",
       },
       {
+        type: "image",
+        src: "/lessons/week-2/io-devices.svg",
+        alt: "Diagram showing input devices — keyboard, mouse, barcode scanner, microphone, and touchscreen — sending data into a computer, which sends results to output devices: monitor, printer, speakers, and touchscreen.",
+        caption: "Input devices send data into the computer; output devices present the results.",
+      },
+      {
         type: "table",
         head: ["Device", "Classification", "Connection to BSBA courses"],
         rows: [
@@ -325,6 +331,12 @@ const chapter2Lessons: Lesson[] = [
         ],
       },
       {
+        type: "image",
+        src: "/lessons/week-2/memory-vs-storage.svg",
+        alt: "Side-by-side comparison: RAM holds programs and data currently in use and loses its contents at shutdown, while storage saves files, applications, and the operating system so contents remain.",
+        caption: "RAM holds what the computer is working on; storage keeps files for later.",
+      },
+      {
         type: "text",
         lead: "BSBA connection.",
         text: "Financial records, employee files, and marketing materials need organized storage and suitable backups.",
@@ -397,6 +409,12 @@ const chapter2Lessons: Lesson[] = [
         text: "How the Components Work Together",
       },
       {
+        type: "image",
+        src: "/lessons/week-2/hardware-software-stack.svg",
+        alt: "Layered diagram of a computer system: applications on top request services from the operating system in the middle, which manages the hardware layer below. Applications and the OS are software; the bottom layer is hardware.",
+        caption: "Applications and the OS are software layers sitting above the hardware.",
+      },
+      {
         type: "text",
         text: "Consider the preparation of a monthly sales report.",
       },
@@ -424,7 +442,7 @@ const chapter2Lessons: Lesson[] = [
     blocks: [
       {
         type: "text",
-        text: "In groups of three to four, assign students one user profile.",
+        text: "In pairs, assign students one user profile.",
       },
       {
         type: "table",
@@ -438,7 +456,7 @@ const chapter2Lessons: Lesson[] = [
       },
       {
         type: "text",
-        text: "Each group submits a one-page recommendation identifying:",
+        text: "Each pair submits a one-page recommendation identifying:",
       },
       {
         type: "list",
@@ -453,7 +471,7 @@ const chapter2Lessons: Lesson[] = [
       },
       {
         type: "text",
-        text: "Groups may use the illustrative setups or propose another setup with a clear justification. No purchase or laboratory session is required.",
+        text: "Pairs may use the illustrative setups or propose another setup with a clear justification. No purchase or laboratory session is required.",
       },
     ],
   },
@@ -514,15 +532,10 @@ const chapter3Lessons: Lesson[] = [
         text: "For example, a BSBA entrepreneurship project could use the following structure:",
       },
       {
-        type: "list",
-        items: [
-          "Campus_Cafe_Project/",
-          "01_Business_Plan/",
-          "02_Financial_Records/",
-          "03_Marketing_Materials/",
-          "04_Presentations/",
-          "05_Reference_Materials/",
-        ],
+        type: "image",
+        src: "/lessons/week-3/folder-structure.svg",
+        alt: "Folder tree diagram: a Campus_Cafe_Project root folder containing five numbered subfolders — 01_Business_Plan, 02_Financial_Records, 03_Marketing_Materials, 04_Presentations, and 05_Reference_Materials.",
+        caption: "A clear folder structure groups related files and keeps subfolders in a predictable order.",
       },
       {
         type: "text",
@@ -557,6 +570,12 @@ const chapter3Lessons: Lesson[] = [
         text: "— for example, CampusCafe_Budget_2026-12-09_v01.xlsx",
       },
       {
+        type: "image",
+        src: "/lessons/week-3/naming-convention.svg",
+        alt: "Anatomy of a filename: CampusCafe_Budget_2026-12-09_v01.xlsx broken into color-coded parts — project, document, date, version, and extension — each labeled underneath.",
+        caption: "Every part of the filename answers a question: what project, what document, when, which version, and what format.",
+      },
+      {
         type: "table",
         head: ["Naming practice", "Purpose", "Example"],
         rows: [
@@ -583,7 +602,7 @@ const chapter3Lessons: Lesson[] = [
     ],
   },
   {
-    title: "Local and Cloud Storage",
+    title: "Local and Cloud Storage Backups",
     blocks: [
       {
         type: "text",
@@ -604,11 +623,10 @@ const chapter3Lessons: Lesson[] = [
         lead: "Synchronization",
         text: "keeps files consistent across locations. Depending on the service and settings, deleting or changing a synchronized file may also affect its other copies. Check whether version history, deleted-file recovery, or another backup copy is available.",
       },
-    ],
-  },
-  {
-    title: "Backups",
-    blocks: [
+      {
+        type: "heading",
+        text: "Backups",
+      },
       {
         type: "text",
         lead: "A backup",
@@ -630,6 +648,12 @@ const chapter3Lessons: Lesson[] = [
         ],
       },
       {
+        type: "image",
+        src: "/lessons/week-3/backup-restore.svg",
+        alt: "Backup and restore flow: the organized original folder is copied to a backup in a separate location (USB, external drive, or cloud), then restored into a different test folder where every file is opened and checked.",
+        caption: "A backup only counts if the files can actually be restored — always test it.",
+      },
+      {
         type: "text",
         text: "Keeping a second copy on the same internal drive provides limited protection if that drive fails.",
       },
@@ -645,29 +669,41 @@ const chapter3Lessons: Lesson[] = [
     ],
   },
   {
-    title: "Performance Task — Organize and Back Up Business Files",
+    title: "Performance Task — Apply Correct Naming Conventions",
     blocks: [
       {
         type: "text",
-        lead: "Activity title — Organize, Back Up, and Restore.",
-        text: "Students work in groups of three to four using teacher-provided sample files with fictional business information.",
+        lead: "Activity title — Fix the File Names.",
+        text: "This is an individual activity. The table below lists 20 poorly named files from a fictional Campus Café business project. On paper, write a corrected filename for each item using the naming convention: Project_Document_Date_Version.extension.",
       },
       {
         type: "heading",
-        text: "Sample Files",
+        text: "Original Files",
       },
       {
         type: "table",
         head: ["Original filename", "Contents"],
         rows: [
           ["document1.docx", "Business plan draft"],
-          ["budgetnew.xlsx", "Proposed business budget"],
-          ["sales.xlsx", "Monthly sales records"],
-          ["logo.png", "Business logo"],
-          ["photo1.jpg", "Product photograph"],
-          ["presentation.pptx", "Business pitch"],
-          ["supplier.pdf", "Supplier quotation"],
-          ["survey.csv", "Customer survey responses"],
+          ["budgetnew.xlsx", "Proposed first-month budget"],
+          ["sales.xlsx", "Monthly sales records for December 2026"],
+          ["logo.png", "Approved business logo"],
+          ["photo1.jpg", "Product photograph of the signature drink"],
+          ["presentation.pptx", "Business pitch for investors"],
+          ["supplier.pdf", "Supplier quotation for coffee beans"],
+          ["survey.csv", "First round of customer survey responses"],
+          ["FINAL.docx", "Letter to the barangay about a stall permit"],
+          ["report.docx", "Draft weekly sales report dated January 5, 2027"],
+          ["Copy of report.docx", "Second version of the January 5 sales report"],
+          ["meeting notes.txt", "Minutes of the January 12 planning meeting"],
+          ["poster final final.png", "Marketing poster on its third revision"],
+          ["IMG_0231.jpg", "Photo of the café interior for marketing"],
+          ["employees.xlsx", "Staff schedule for February 2027"],
+          ["marketing plan 2.pptx", "Second draft of the marketing plan"],
+          ["receipt.jpg", "Scanned supplier receipt for equipment"],
+          ["data (1).csv", "Exported sales data for the first quarter"],
+          ["Untitled.docx", "Business letter to a supplier"],
+          ["video.mp4", "Thirty-second promotional video"],
         ],
       },
       {
@@ -678,56 +714,12 @@ const chapter3Lessons: Lesson[] = [
         type: "list",
         ordered: true,
         items: [
-          "Create a main project folder and suitable subfolders.",
-          "Rename the sample files using one consistent naming convention.",
-          "Place each file in the appropriate subfolder.",
-          "Create a backup on an available USB drive, external drive, or cloud location.",
-          "Restore the backup into a separate folder named Restore_Test.",
-          "Compare the restored folder with the original and open each restored file.",
-          "Submit a short checklist showing the folder structure, backup location, and restoration results.",
-        ],
-      },
-      {
-        type: "heading",
-        text: "Expected Outputs",
-      },
-      {
-        type: "list",
-        items: [
-          "Organized folder containing clearly named files",
-          "Backup in a separate storage location",
-          "Restored folder with readable files",
-          "Completed recovery checklist",
-        ],
-      },
-      {
-        type: "text",
-        lead: "Face-to-face arrangement.",
-        text: "Groups can complete the task using an available laptop during class. If devices are limited, students can plan the structure and filenames on paper, followed by a guided backup-and-restore demonstration using one available device.",
-      },
-      {
-        type: "heading",
-        text: "Assessment",
-      },
-      {
-        type: "list",
-        ordered: true,
-        items: [
-          "File-management check — Identify suitable formats and correct unclear filenames.",
-          "Organized folder and backup — Check the structure, filenames, and completeness of the backup.",
-          "Recovery demonstration — Verify that restored files open and match the originals.",
-        ],
-      },
-      {
-        type: "table",
-        head: ["Criterion", "Points"],
-        rows: [
-          ["Logical folder structure", "4"],
-          ["Clear and consistent filenames", "4"],
-          ["Complete backup in a separate location", "4"],
-          ["Successful restoration and file checks", "6"],
-          ["Clear recovery checklist", "2"],
-          ["Total", "20"],
+          "Work individually. Review each original filename and its contents in the table.",
+          "On paper, write a corrected filename for each item using the naming convention: Project_Document_Date_Version.extension.",
+          "Use CampusCafe as the project name and a consistent date format (YYYY-MM-DD).",
+          "Add a version tag when the contents suggest a revision (for example, v02 for a second draft).",
+          "Keep each file's original extension.",
+          "Submit the paper with all 20 corrected filenames to your instructor.",
         ],
       },
     ],

@@ -16,6 +16,8 @@ interface AdminRow {
   username: string;
   email: string | null;
   is_active: boolean;
+  superadmin: boolean;
+  access_level: string[] | null;
   last_login: string | null;
   created_at: string;
   updated_at: string;
@@ -23,7 +25,51 @@ interface AdminRow {
 
 type LoadState = "loading" | "ready" | "error";
 
-const emptyForm = { username: "", email: "", password: "", isActive: true };
+const emptyForm = { username: "", email: "", password: "", isActive: true, superadmin: false, accessLevel: [] as string[] };
+
+function SectionChips({
+  sections,
+  selected,
+  onToggle,
+}: {
+  sections: string[];
+  selected: string[];
+  onToggle: (section: string) => void;
+}) {
+  if (sections.length === 0) {
+    return (
+      <span className="text-portal-faint" style={{ fontSize: "0.6875rem" }}>
+        No sections found — add students with a course &amp; section first.
+      </span>
+    );
+  }
+  return (
+    <div className="d-flex flex-wrap gap-1">
+      {sections.map((section) => {
+        const active = selected.includes(section);
+        return (
+          <button
+            type="button"
+            key={section}
+            onClick={() => onToggle(section)}
+            className="rounded-pill border px-2 fw-semibold"
+            style={{
+              fontSize: "0.625rem",
+              paddingTop: "0.2rem",
+              paddingBottom: "0.2rem",
+              background: active ? "var(--portal-primary-soft)" : "var(--portal-surface)",
+              color: active ? "var(--portal-primary-dark)" : "var(--portal-text-soft)",
+              borderColor: active ? "var(--portal-primary-soft-border)" : "var(--portal-border)",
+              transition: "all 160ms ease",
+            }}
+          >
+            {section}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
   const [admins, setAdmins] = useState<AdminRow[]>([]);
@@ -36,6 +82,8 @@ export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
 
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editForm, setEditForm] = useState(emptyForm);
+
+  const [sections, setSections] = useState<string[]>([]);
 
   const load = useCallback(async () => {
     setLoadState("loading");
@@ -54,7 +102,33 @@ export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
 
   useEffect(() => {
     void load();
+    (async () => {
+      try {
+        const response = await fetch("/api/students", { cache: "no-store" });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) return;
+        const students = (data.students ?? []) as { course_section: string | null }[];
+        const unique = new Set<string>(
+          students
+            .map((s) => s.course_section)
+            .filter((v): v is string => !!v),
+        );
+        setSections([...unique].sort());
+      } catch {
+        /* section list unavailable — picker shows a hint */
+      }
+    })();
   }, [load]);
+
+  const toggleSection = (form: "add" | "edit") => (section: string) => {
+    const setForm = form === "add" ? setAddForm : setEditForm;
+    setForm((p) => ({
+      ...p,
+      accessLevel: p.accessLevel.includes(section)
+        ? p.accessLevel.filter((s) => s !== section)
+        : [...p.accessLevel, section],
+    }));
+  };
 
   const apiError = async (response: Response, fallback: string) => {
     const result = await response.json().catch(() => ({}));
@@ -92,6 +166,8 @@ export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
           username: editForm.username,
           email: editForm.email || null,
           isActive: editForm.isActive,
+          superadmin: editForm.superadmin,
+          accessLevel: editForm.accessLevel,
           password: editForm.password || undefined,
         }),
       });
@@ -122,7 +198,7 @@ export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
 
   const startEdit = (admin: AdminRow) => {
     setEditingId(admin.id);
-    setEditForm({ username: admin.username, email: admin.email ?? "", password: "", isActive: admin.is_active });
+    setEditForm({ username: admin.username, email: admin.email ?? "", password: "", isActive: admin.is_active, superadmin: admin.superadmin, accessLevel: admin.access_level ?? [] });
   };
 
   const formatDate = (value: string | null) =>
@@ -170,6 +246,30 @@ export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
               {busy ? <Loader2 size={14} className="spin" /> : <Check size={14} />} Save
             </button>
           </div>
+          <div className="col-12">
+            <div className="form-check form-switch mb-2 d-flex align-items-center gap-2">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="add-superadmin"
+                checked={addForm.superadmin}
+                onChange={(e) => setAddForm({ ...addForm, superadmin: e.target.checked })}
+              />
+              <label className="form-check-label text-portal-soft" htmlFor="add-superadmin" style={{ fontSize: "0.8125rem" }}>
+                Superadmin — full access, can manage other accounts
+              </label>
+            </div>
+            <label className="portal-label">Access level — course &amp; section</label>
+            <SectionChips
+              sections={sections}
+              selected={addForm.accessLevel}
+              onToggle={toggleSection("add")}
+            />
+            <p className="text-portal-faint mb-0 mt-1" style={{ fontSize: "0.625rem" }}>
+              Leave all unselected to allow every section.
+            </p>
+          </div>
         </div>
       )}
 
@@ -190,6 +290,7 @@ export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
               <tr className="text-portal-faint" style={{ fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>
                 <th>Username</th>
                 <th>Email</th>
+                <th>Access level</th>
                 <th>Status</th>
                 <th>Last login</th>
                 <th className="text-end">Actions</th>
@@ -201,9 +302,30 @@ export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
                   <tr key={admin.id}>
                     <td><input className="portal-input py-1" value={editForm.username} onChange={(e) => setEditForm({ ...editForm, username: e.target.value })} /></td>
                     <td><input className="portal-input py-1" value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} /></td>
+                    <td style={{ minWidth: "10rem" }}>
+                      <SectionChips
+                        sections={sections}
+                        selected={editForm.accessLevel}
+                        onToggle={toggleSection("edit")}
+                      />
+                    </td>
                     <td>
-                      <div className="form-check form-switch mb-0">
+                      <div className="form-check form-switch mb-1 d-flex align-items-center gap-2">
                         <input className="form-check-input" type="checkbox" role="switch" checked={editForm.isActive} onChange={(e) => setEditForm({ ...editForm, isActive: e.target.checked })} aria-label="Active" />
+                        <span className="text-portal-faint" style={{ fontSize: "0.6875rem" }}>Active</span>
+                      </div>
+                      <div className="form-check form-switch mb-0 d-flex align-items-center gap-2">
+                        <input
+                          className="form-check-input"
+                          type="checkbox"
+                          role="switch"
+                          checked={editForm.superadmin}
+                          disabled={admin.id === currentAdminId}
+                          title={admin.id === currentAdminId ? "You cannot change your own superadmin access" : "Superadmin"}
+                          onChange={(e) => setEditForm({ ...editForm, superadmin: e.target.checked })}
+                          aria-label="Superadmin"
+                        />
+                        <span className="text-portal-faint" style={{ fontSize: "0.6875rem" }}>Superadmin</span>
                       </div>
                     </td>
                     <td>
@@ -222,11 +344,32 @@ export function AdminsManager({ currentAdminId }: { currentAdminId: number }) {
                   <tr key={admin.id}>
                     <td className="fw-bold text-portal">
                       {admin.username}
+                      {admin.superadmin && (
+                        <span
+                          className="topic-chip ms-2"
+                          style={{ fontSize: "0.5625rem", background: "var(--portal-primary-soft)", color: "var(--portal-primary-dark)", borderColor: "var(--portal-primary-soft-border)" }}
+                        >
+                          Superadmin
+                        </span>
+                      )}
                       {admin.id === currentAdminId && (
                         <span className="topic-chip ms-2" style={{ fontSize: "0.5625rem" }}>you</span>
                       )}
                     </td>
                     <td className="text-portal-soft">{admin.email ?? "—"}</td>
+                    <td>
+                      {admin.access_level && admin.access_level.length > 0 ? (
+                        <div className="d-flex flex-wrap gap-1">
+                          {admin.access_level.map((section) => (
+                            <span key={section} className="topic-chip" style={{ fontSize: "0.5625rem" }}>
+                              {section}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="text-portal-faint">All sections</span>
+                      )}
+                    </td>
                     <td>
                       <span
                         className="rounded-pill px-2 py-1 fw-bold"

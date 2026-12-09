@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="0.5" y="0.5" width="799" height="259" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <defs>
+    <marker id="arr-st" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <!-- Layer 1: applications -->
+  <rect x="60" y="48" width="560" height="50" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="340" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">APPLICATIONS</text>
+  <text x="340" y="88" text-anchor="middle" font-size="10.5" fill="#57534e">spreadsheets · word processing · point-of-sale · video editing</text>
+
+  <!-- Arrow down: apps to OS -->
+  <line x1="250" y1="100" x2="250" y2="112" stroke="#f97316" stroke-width="2" marker-end="url(#arr-st)"/>
+  <text x="262" y="110" font-size="9.5" fill="#78716c">applications request OS services</text>
+
+  <!-- Layer 2: operating system -->
+  <rect x="60" y="116" width="560" height="50" rx="10" fill="#f97316"/>
+  <text x="340" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">OPERATING SYSTEM</text>
+  <text x="340" y="156" text-anchor="middle" font-size="10.5" fill="#ffedd5">allocates processor time &amp; memory · organizes files · manages devices</text>
+
+  <!-- Arrow down: OS to hardware -->
+  <line x1="250" y1="168" x2="250" y2="180" stroke="#f97316" stroke-width="2" marker-end="url(#arr-st)"/>
+  <text x="262" y="178" font-size="9.5" fill="#78716c">OS manages the hardware</text>
+
+  <!-- Layer 3: hardware -->
+  <rect x="60" y="184" width="560" height="50" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="340" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">HARDWARE</text>
+  <text x="340" y="224" text-anchor="middle" font-size="10.5" fill="#64748b">CPU · RAM · storage · input &amp; output devices</text>
+
+  <!-- Right brackets -->
+  <line x1="646" y1="52" x2="646" y2="162" stroke="#fb923c" stroke-width="1.5"/>
+  <line x1="646" y1="52" x2="656" y2="52" stroke="#fb923c" stroke-width="1.5"/>
+  <line x1="646" y1="162" x2="656" y2="162" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="670" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412" transform="rotate(-90 670 107)">SOFTWARE</text>
+
+  <line x1="646" y1="188" x2="646" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="646" y1="188" x2="656" y2="188" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="646" y1="230" x2="656" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="670" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" transform="rotate(-90 670 209)">HARDWARE</text>
+</svg>

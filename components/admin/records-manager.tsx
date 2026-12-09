@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { chapters } from "@/lib/chapters";
 import { recommendEssayScore, type ScoreRecommendation } from "@/lib/essay-scorer";
 
 interface ProgressRecord {
@@ -46,6 +47,7 @@ export function RecordsManager() {
   const [query, setQuery] = useState("");
   const [chapterFilter, setChapterFilter] = useState<number | "all">("all");
   const [sectionFilter, setSectionFilter] = useState<string>("all");
+  const [sections, setSections] = useState<string[]>([]);
   const [scoreDrafts, setScoreDrafts] = useState<Record<number, string>>({});
   const [savingId, setSavingId] = useState<number | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -76,21 +78,35 @@ export function RecordsManager() {
 
   useEffect(() => {
     load();
+    (async () => {
+      try {
+        const response = await fetch("/api/students", { cache: "no-store" });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) return;
+        const students = (data.students ?? []) as { course_section: string | null }[];
+        const unique = new Set<string>(
+          students.map((s) => s.course_section).filter((v): v is string => !!v),
+        );
+        setSections([...unique].sort((a, b) => a.localeCompare(b)));
+      } catch {
+        /* section list unavailable — filter falls back to sections in records */
+      }
+    })();
   }, []);
 
   const chapterOptions = useMemo(() => {
-    const map = new Map<number, string>();
+    const map = new Map<number, string>(chapters.map((c) => [c.id, c.title]));
     for (const record of records) map.set(record.chapter_id, record.chapter_title);
     return [...map.entries()].sort((a, b) => a[0] - b[0]);
   }, [records]);
 
   const sectionOptions = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>(sections);
     for (const record of records) {
       if (record.course_section) set.add(record.course_section);
     }
     return [...set].sort((a, b) => a.localeCompare(b));
-  }, [records]);
+  }, [sections, records]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

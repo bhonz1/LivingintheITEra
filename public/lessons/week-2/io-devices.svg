@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="0.5" y="0.5" width="799" height="239" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <defs>
+    <marker id="arr-io" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <!-- Input devices -->
+  <rect x="36" y="52" width="210" height="148" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="141" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">INPUT DEVICES</text>
+  <text x="141" y="104" text-anchor="middle" font-size="11" fill="#57534e">Keyboard</text>
+  <text x="141" y="124" text-anchor="middle" font-size="11" fill="#57534e">Mouse / touchpad</text>
+  <text x="141" y="144" text-anchor="middle" font-size="11" fill="#57534e">Barcode scanner</text>
+  <text x="141" y="164" text-anchor="middle" font-size="11" fill="#57534e">Microphone</text>
+  <text x="141" y="184" text-anchor="middle" font-size="11" fill="#57534e">Touchscreen</text>
+
+  <!-- Arrow: input to computer -->
+  <line x1="248" y1="126" x2="320" y2="126" stroke="#f97316" stroke-width="2.5" marker-end="url(#arr-io)"/>
+  <text x="284" y="114" text-anchor="middle" font-size="9.5" fill="#78716c">data in</text>
+
+  <!-- Computer -->
+  <rect x="328" y="76" width="144" height="100" rx="12" fill="#f97316"/>
+  <text x="400" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">COMPUTER</text>
+  <text x="400" y="140" text-anchor="middle" font-size="9.5" fill="#ffedd5">processes + stores data</text>
+
+  <!-- Arrow: computer to output -->
+  <line x1="480" y1="126" x2="552" y2="126" stroke="#f97316" stroke-width="2.5" marker-end="url(#arr-io)"/>
+  <text x="516" y="114" text-anchor="middle" font-size="9.5" fill="#78716c">results out</text>
+
+  <!-- Output devices -->
+  <rect x="560" y="52" width="204" height="148" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="662" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">OUTPUT DEVICES</text>
+  <text x="662" y="104" text-anchor="middle" font-size="11" fill="#57534e">Monitor</text>
+  <text x="662" y="124" text-anchor="middle" font-size="11" fill="#57534e">Printer</text>
+  <text x="662" y="144" text-anchor="middle" font-size="11" fill="#57534e">Speakers</text>
+  <text x="662" y="164" text-anchor="middle" font-size="11" fill="#57534e">Touchscreen</text>
+  <text x="662" y="184" text-anchor="middle" font-size="9.5" fill="#78716c">(also an input device)</text>
+
+  <!-- Bottom strip -->
+  <rect x="36" y="208" width="728" height="24" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="400" y="224" text-anchor="middle" font-size="11" fill="#57534e">
+    <tspan font-weight="700" fill="#9a3412">Touchscreen does both</tspan> — it displays choices (output) and accepts taps (input)
+  </text>
+</svg>

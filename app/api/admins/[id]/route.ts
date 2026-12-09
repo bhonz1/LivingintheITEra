@@ -42,7 +42,7 @@ export async function PATCH(
     return NextResponse.json({ error: "Invalid admin id." }, { status: 400 });
   }
 
-  let body: { username?: string; email?: string | null; isActive?: boolean; password?: string };
+  let body: { username?: string; email?: string | null; isActive?: boolean; password?: string; accessLevel?: string[]; superadmin?: boolean };
   try {
     body = await request.json();
   } catch {
@@ -63,6 +63,33 @@ export async function PATCH(
     is_active: body.isActive ?? true,
     updated_at: new Date().toISOString(),
   };
+  if (Array.isArray(body.accessLevel)) {
+    updates.access_level = body.accessLevel
+      .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+      .map((v) => v.trim());
+  }
+
+  if (body.superadmin !== undefined) {
+    const supabase = getAdminClient();
+    const { data: requester } = await supabase
+      .from("admins")
+      .select("superadmin")
+      .eq("id", session.id)
+      .maybeSingle();
+    if (requester?.superadmin !== true) {
+      return NextResponse.json(
+        { error: "Only superadmins can change superadmin access." },
+        { status: 403 },
+      );
+    }
+    if (adminId === session.id && body.superadmin === false) {
+      return NextResponse.json(
+        { error: "You cannot remove your own superadmin access." },
+        { status: 400 },
+      );
+    }
+    updates.superadmin = body.superadmin === true;
+  }
   if (body.password) {
     updates.password_hash = await bcrypt.hash(body.password, 10);
   }

@@ -9,15 +9,15 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const adminNav = [
   { label: "Dashboard", href: "/admin-dashboard" },
-  { label: "Students", href: "/admin-dashboard/students" },
+  { label: "Accounts", href: "/admin-dashboard/accounts", superadminOnly: true },
   { label: "Chapters", href: "/admin-dashboard/chapters" },
   { label: "Lessons", href: "/admin-dashboard/lessons" },
   { label: "Attendance", href: "/admin-dashboard/attendance" },
-  { label: "Quizzes", href: "/admin-dashboard/quizzes" },
+  { label: "Activities", href: "/admin-dashboard/activities" },
   { label: "Records", href: "/admin-dashboard/records" },
 ];
 
-export function AdminHeader({ username }: { username: string }) {
+export function AdminHeader({ username, superadmin }: { username: string; superadmin: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -30,6 +30,10 @@ export function AdminHeader({ username }: { username: string }) {
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
+  const navItems = superadmin
+    ? adminNav
+    : adminNav.filter((item) => !("superadminOnly" in item && item.superadminOnly));
 
   useEffect(() => {
     setProfileOpen(false);
@@ -73,7 +77,7 @@ export function AdminHeader({ username }: { username: string }) {
         </Link>
 
         <nav className="portal-nav-pill d-none d-lg-flex" aria-label="Admin navigation">
-          {adminNav.map((item) => (
+          {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -130,7 +134,7 @@ export function AdminHeader({ username }: { username: string }) {
                 <div className="px-3 py-2 border-bottom portal-border mb-1">
                   <p className="fw-bold text-portal mb-0 small">{username}</p>
                   <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
-                    Signed in as administrator
+                    {superadmin ? "Superadmin" : "Signed in as administrator"}
                   </p>
                 </div>
                 <Link
@@ -168,7 +172,7 @@ export function AdminHeader({ username }: { username: string }) {
       {menuOpen && (
         <div className="mobile-menu-panel d-lg-none px-3 py-4">
           <nav className="d-grid gap-1" aria-label="Admin mobile navigation">
-            {adminNav.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
