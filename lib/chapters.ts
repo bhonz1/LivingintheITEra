@@ -149,7 +149,7 @@ const chapter1Lessons: Lesson[] = [
     ],
   },
   {
-    title: "Activity 1 — Map the Flow of Data in a Digital Service",
+    title: "Performance Task — Map the Flow of Data in a Digital Service",
     blocks: [
       {
         type: "heading",
@@ -185,7 +185,7 @@ const chapter1Lessons: Lesson[] = [
         head: ["Assessment", "What to submit", "What will be checked"],
         rows: [
           ["1. Individual exit ticket (Marked Chapter as Complete to answer)", "In two to three sentences, explain the difference between data and information. Give one example of each from the same digital service.", "The explanation distinguishes raw facts from useful information, and the examples show how they are related."],
-          ["2. Pair diagram (Submit your answer in MSTeams)", "Submit one labeled diagram from Activity 1 showing Input, Processing, Storage, and Output.", "All four components are accurately labeled, the examples match the chosen transaction, and the arrows show a logical flow."],
+          ["2. Pair diagram (Submit your answer in MSTeams)", "Submit one labeled diagram from the Performance Task showing Input, Processing, Storage, and Output.", "All four components are accurately labeled, the examples match the chosen transaction, and the arrows show a logical flow."],
         ],
       },
     ],
@@ -459,6 +459,281 @@ const chapter2Lessons: Lesson[] = [
   },
 ];
 
+const chapter3Lessons: Lesson[] = [
+  {
+    title: "File Formats",
+    blocks: [
+      {
+        type: "text",
+        lead: "A file format",
+        text: "determines how information is stored and interpreted by software. A file extension, such as .docx or .pdf, commonly indicates the format.",
+      },
+      {
+        type: "text",
+        text: "Choosing a suitable format helps people open, edit, share, and preserve business documents.",
+      },
+      {
+        type: "table",
+        head: ["File format", "Common purpose", "Connection to BSBA courses"],
+        rows: [
+          ["DOCX", "Editable text documents", "Business letters, proposals, and reports in Business Communication"],
+          ["XLSX", "Spreadsheets containing calculations, tables, and charts", "Budgets and financial projections in Financial Management"],
+          ["CSV", "Plain-text tabular data", "Transferring sales or survey data between applications in Business Statistics"],
+          ["PPTX", "Editable presentations", "Business pitches in Entrepreneurship"],
+          ["PDF", "Documents with a generally consistent layout across devices", "Sharing approved proposals and financial reports"],
+          ["JPG/JPEG", "Compressed photographs", "Product photographs in Marketing Management"],
+          ["PNG", "Images that can support transparent backgrounds", "Logos and promotional graphics"],
+          ["MP4", "A multimedia container commonly used for video", "Promotional videos and presentations"],
+          ["ZIP", "An archive that packages files and folders", "Transferring or backing up a collection of project files"],
+        ],
+      },
+      {
+        type: "text",
+        text: "A CSV file does not preserve spreadsheet features such as multiple worksheets, formatting, and charts. A PDF is useful for distributing a finished report, while its editable source file should also be retained when revisions may be needed.",
+      },
+      {
+        type: "prompt",
+        text: "Discussion question. Why might a business keep both the editable spreadsheet and the PDF version of a financial report?",
+      },
+    ],
+  },
+  {
+    title: "Folders",
+    blocks: [
+      {
+        type: "text",
+        lead: "A folder",
+        text: "groups related files. A subfolder creates another level of organization within it.",
+      },
+      {
+        type: "text",
+        text: "A clear folder structure helps students and employees locate documents, distinguish projects, and reduce accidental duplication.",
+      },
+      {
+        type: "text",
+        text: "For example, a BSBA entrepreneurship project could use the following structure:",
+      },
+      {
+        type: "list",
+        items: [
+          "Campus_Cafe_Project/",
+          "01_Business_Plan/",
+          "02_Financial_Records/",
+          "03_Marketing_Materials/",
+          "04_Presentations/",
+          "05_Reference_Materials/",
+        ],
+      },
+      {
+        type: "text",
+        text: "Files should be grouped according to how people will retrieve and use them. A finance team may organize records by year and month, while a marketing team may organize materials by campaign.",
+      },
+      {
+        type: "text",
+        lead: "BSBA connection.",
+        text: "Operations Management emphasizes consistent procedures, and a shared filing structure helps a team follow the same process when storing and retrieving records.",
+      },
+      {
+        type: "prompt",
+        text: "Discussion question. What problems might occur when every member of a business team uses a different folder structure?",
+      },
+    ],
+  },
+  {
+    title: "Naming Conventions",
+    blocks: [
+      {
+        type: "text",
+        lead: "A naming convention",
+        text: "is an agreed pattern for naming files. It makes a file's purpose, date, and version easier to recognize.",
+      },
+      {
+        type: "text",
+        text: "A practical pattern is:",
+      },
+      {
+        type: "text",
+        lead: "Project_Document_Date_Version.extension",
+        text: "— for example, CampusCafe_Budget_2026-12-09_v01.xlsx",
+      },
+      {
+        type: "table",
+        head: ["Naming practice", "Purpose", "Example"],
+        rows: [
+          ["Use descriptive words", "Identify the contents quickly", "CampusCafe_SalesReport"],
+          ["Use a consistent date format", "Support chronological sorting", "2026-12-09"],
+          ["Include a version when needed", "Distinguish revisions", "v01, v02"],
+          ["Use consistent separators", "Improve readability", "Underscores between major parts"],
+          ["Preserve the correct extension", "Maintain the file's format identification", ".xlsx for a spreadsheet"],
+        ],
+      },
+      {
+        type: "text",
+        text: "Renaming Report.docx to Report.pdf does not convert the document into a PDF. Conversion requires the application's export or save function.",
+      },
+      {
+        type: "text",
+        text: "Avoid unclear names such as Document1, NewFile, or Final_Final2. Agree on how the team will identify an approved version.",
+      },
+      {
+        type: "text",
+        lead: "BSBA connection.",
+        text: "Version names help groups distinguish a draft budget from the version approved for a business proposal.",
+      },
+    ],
+  },
+  {
+    title: "Local and Cloud Storage",
+    blocks: [
+      {
+        type: "text",
+        lead: "Local storage",
+        text: "keeps files on a device or directly connected storage medium. Cloud storage keeps files on remote systems accessed through a network.",
+      },
+      {
+        type: "table",
+        head: ["Storage option", "Advantages", "Considerations"],
+        rows: [
+          ["Computer's internal drive", "Convenient access, including without internet", "Device damage, loss, or failure can affect access"],
+          ["USB drive or external drive", "Portable and useful for a separate copy", "Can be misplaced, damaged, or disconnected incorrectly"],
+          ["Cloud storage", "Supports access from different devices and file sharing", "Access depends on accounts, permissions, connectivity, and available offline features"],
+        ],
+      },
+      {
+        type: "text",
+        lead: "Synchronization",
+        text: "keeps files consistent across locations. Depending on the service and settings, deleting or changing a synchronized file may also affect its other copies. Check whether version history, deleted-file recovery, or another backup copy is available.",
+      },
+    ],
+  },
+  {
+    title: "Backups",
+    blocks: [
+      {
+        type: "text",
+        lead: "A backup",
+        text: "is an additional copy maintained so that files can be recovered after loss, damage, or an unwanted change. A backup is useful when the needed files can actually be restored.",
+      },
+      {
+        type: "heading",
+        text: "Creating a Recoverable Backup",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Organize and save the original files.",
+          "Copy the complete folder to a separate storage location.",
+          "Label the backup with a clear date.",
+          "Restore the backup into a different test folder.",
+          "Open the restored files and check their contents.",
+        ],
+      },
+      {
+        type: "text",
+        text: "Keeping a second copy on the same internal drive provides limited protection if that drive fails.",
+      },
+      {
+        type: "text",
+        lead: "BSBA connection.",
+        text: "Recoverable backups help a business retain access to sales records, financial reports, proposals, and marketing materials.",
+      },
+      {
+        type: "prompt",
+        text: "Discussion question. Why should a business test a backup instead of assuming that copying files was successful?",
+      },
+    ],
+  },
+  {
+    title: "Performance Task — Organize and Back Up Business Files",
+    blocks: [
+      {
+        type: "text",
+        lead: "Activity title — Organize, Back Up, and Restore.",
+        text: "Students work in groups of three to four using teacher-provided sample files with fictional business information.",
+      },
+      {
+        type: "heading",
+        text: "Sample Files",
+      },
+      {
+        type: "table",
+        head: ["Original filename", "Contents"],
+        rows: [
+          ["document1.docx", "Business plan draft"],
+          ["budgetnew.xlsx", "Proposed business budget"],
+          ["sales.xlsx", "Monthly sales records"],
+          ["logo.png", "Business logo"],
+          ["photo1.jpg", "Product photograph"],
+          ["presentation.pptx", "Business pitch"],
+          ["supplier.pdf", "Supplier quotation"],
+          ["survey.csv", "Customer survey responses"],
+        ],
+      },
+      {
+        type: "heading",
+        text: "Instructions",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Create a main project folder and suitable subfolders.",
+          "Rename the sample files using one consistent naming convention.",
+          "Place each file in the appropriate subfolder.",
+          "Create a backup on an available USB drive, external drive, or cloud location.",
+          "Restore the backup into a separate folder named Restore_Test.",
+          "Compare the restored folder with the original and open each restored file.",
+          "Submit a short checklist showing the folder structure, backup location, and restoration results.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Expected Outputs",
+      },
+      {
+        type: "list",
+        items: [
+          "Organized folder containing clearly named files",
+          "Backup in a separate storage location",
+          "Restored folder with readable files",
+          "Completed recovery checklist",
+        ],
+      },
+      {
+        type: "text",
+        lead: "Face-to-face arrangement.",
+        text: "Groups can complete the task using an available laptop during class. If devices are limited, students can plan the structure and filenames on paper, followed by a guided backup-and-restore demonstration using one available device.",
+      },
+      {
+        type: "heading",
+        text: "Assessment",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "File-management check — Identify suitable formats and correct unclear filenames.",
+          "Organized folder and backup — Check the structure, filenames, and completeness of the backup.",
+          "Recovery demonstration — Verify that restored files open and match the originals.",
+        ],
+      },
+      {
+        type: "table",
+        head: ["Criterion", "Points"],
+        rows: [
+          ["Logical folder structure", "4"],
+          ["Clear and consistent filenames", "4"],
+          ["Complete backup in a separate location", "4"],
+          ["Successful restoration and file checks", "6"],
+          ["Clear recovery checklist", "2"],
+          ["Total", "20"],
+        ],
+      },
+    ],
+  },
+];
+
 const lessonOverrides: Record<
   number,
   {
@@ -482,6 +757,14 @@ const lessonOverrides: Record<
     lessonDetails: chapter2Lessons,
     essayQuestion:
       "How do hardware, operating systems, and application software work together to support business operations and decision-making?",
+    essayInstruction:
+      "Answer the Question briefly but substantial. Answer in 2-3 sentences only. We encourage you to not use Gen-AI to answer the Question.",
+  },
+  3: {
+    lessons: chapter3Lessons.map((lesson) => lesson.title),
+    lessonDetails: chapter3Lessons,
+    essayQuestion:
+      "How do file formats, folder organization, naming conventions, and recoverable backups contribute to efficient and reliable business operations?",
     essayInstruction:
       "Answer the Question briefly but substantial. Answer in 2-3 sentences only. We encourage you to not use Gen-AI to answer the Question.",
   },
