@@ -1,4 +1,4 @@
-import { AttendanceNav } from "@/components/admin/attendance-nav";
+import { AttendanceShell } from "@/components/admin/attendance-shell";
 
 export default function AttendanceLayout({
   children,
@@ -12,14 +12,7 @@ export default function AttendanceLayout({
         </p>
       </div>
 
-      <div className="row g-4 align-items-start">
-        <div className="col-lg-3">
-          <aside className="sticky-sidebar portal-card p-3">
-            <AttendanceNav />
-          </aside>
-        </div>
-        <div className="col-lg-9">{children}</div>
-      </div>
+      <AttendanceShell>{children}</AttendanceShell>
     </main>
   );
 }

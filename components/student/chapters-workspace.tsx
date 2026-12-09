@@ -14,7 +14,6 @@ import {
   ListChecks,
   Loader2,
   MessageCircle,
-  PenLine,
   Square,
   Target,
   X,
@@ -33,25 +32,7 @@ interface ChapterView extends ChapterContent {
   essayEnable: boolean;
 }
 
-function PromptBlock({ text, storageKey }: { text: string; storageKey: string }) {
-  const [open, setOpen] = useState(false);
-  const [notes, setNotes] = useState(() => {
-    if (typeof window === "undefined") return "";
-    try {
-      return sessionStorage.getItem(storageKey) ?? "";
-    } catch {
-      return "";
-    }
-  });
-
-  const updateNotes = (value: string) => {
-    setNotes(value);
-    try {
-      sessionStorage.setItem(storageKey, value);
-    } catch {
-      /* storage unavailable — notes stay in memory */
-    }
-  };
+function PromptBlock({ text }: { text: string }) {
 
   return (
     <div
@@ -75,46 +56,11 @@ function PromptBlock({ text, storageKey }: { text: string; storageKey: string })
       <p className="text-portal-soft small mb-0 mt-1" style={{ lineHeight: 1.7, fontStyle: "italic" }}>
         {text}
       </p>
-      <div className="d-flex align-items-center gap-2 mt-2">
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          className="d-inline-flex align-items-center gap-1 rounded-pill px-2 fw-bold border-0"
-          style={{
-            fontSize: "0.625rem",
-            paddingTop: "0.25rem",
-            paddingBottom: "0.25rem",
-            background: open ? "var(--portal-primary)" : "var(--portal-surface)",
-            color: open ? "#fff" : "var(--portal-primary-dark)",
-            border: "1px solid var(--portal-primary-soft-border)",
-            transition: "all 160ms ease",
-          }}
-        >
-          <PenLine size={10} />
-          {open ? "Hide notes" : "Jot your thoughts"}
-        </button>
-        {!open && notes.trim() && (
-          <span className="text-portal-faint" style={{ fontSize: "0.625rem" }}>
-            Notes saved for this session
-          </span>
-        )}
-      </div>
-      {open && (
-        <textarea
-          value={notes}
-          onChange={(e) => updateNotes(e.target.value)}
-          rows={3}
-          className="portal-input mt-2"
-          style={{ fontSize: "0.8125rem", resize: "vertical", background: "var(--portal-surface)" }}
-          placeholder="Write your response or talking points here — bring them to the class discussion."
-        />
-      )}
     </div>
   );
 }
 
-export function LessonBlockView({ block, storageKey }: { block: LessonBlock; storageKey?: string }) {
+export function LessonBlockView({ block }: { block: LessonBlock }) {
   if (block.type === "heading") {
     return (
       <p
@@ -126,7 +72,7 @@ export function LessonBlockView({ block, storageKey }: { block: LessonBlock; sto
     );
   }
   if (block.type === "prompt") {
-    return <PromptBlock text={block.text} storageKey={storageKey ?? "note"} />;
+    return <PromptBlock text={block.text} />;
   }
   if (block.type === "image") {
     return (
@@ -815,11 +761,7 @@ export function ChaptersWorkspace() {
                               {detail && isOpen && (
                                 <div className="d-grid gap-3 border-top portal-border px-3 pb-3 pt-3">
                                   {detail.blocks.map((block, blockIndex) => (
-                                    <LessonBlockView
-                                      key={blockIndex}
-                                      block={block}
-                                      storageKey={`note-ch${selectedChapterData.id}-${index}-${blockIndex}`}
-                                    />
+                                    <LessonBlockView key={blockIndex} block={block} />
                                   ))}
                                 </div>
                               )}

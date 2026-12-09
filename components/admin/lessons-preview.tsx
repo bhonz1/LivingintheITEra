@@ -3,6 +3,8 @@
 import {
   BookOpen,
   CheckSquare2,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   EyeOff,
   GraduationCap,
@@ -30,6 +32,7 @@ interface ChapterView extends ChapterContent {
 export function LessonsPreview() {
   const [chapters, setChapters] = useState<ChapterView[]>([]);
   const [selectedChapter, setSelectedChapter] = useState<number | null>(null);
+  const [listCollapsed, setListCollapsed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
@@ -82,9 +85,33 @@ export function LessonsPreview() {
   return (
     <div className="row g-4 align-items-start">
       {/* Chapter list */}
-      <div className="col-lg-4">
+      <div className={`col-12 ${listCollapsed ? "col-lg-auto" : "col-lg-4"}`}>
         <div className="sticky-sidebar">
-          {loading ? (
+          {listCollapsed ? (
+            <div className="portal-card d-flex flex-lg-column align-items-center gap-2 p-2">
+              <button
+                type="button"
+                onClick={() => setListCollapsed(false)}
+                aria-label="Show chapter list"
+                className="theme-toggle portal-focus"
+                style={{ width: "1.75rem", height: "1.75rem" }}
+              >
+                <ChevronRight size={14} style={{ position: "static" }} />
+              </button>
+              <span
+                className="d-lg-none fw-bold text-portal-faint"
+                style={{ fontSize: "0.625rem", textTransform: "uppercase", letterSpacing: "0.12em" }}
+              >
+                Student view
+              </span>
+              <span
+                className="d-none d-lg-inline fw-bold text-portal-faint"
+                style={{ writingMode: "vertical-rl", fontSize: "0.5625rem", letterSpacing: "0.12em", textTransform: "uppercase" }}
+              >
+                Student view
+              </span>
+            </div>
+          ) : loading ? (
             <div className="portal-card d-grid p-5" style={{ placeItems: "center", minHeight: "18rem" }}>
               <Loader2 size={26} className="spin text-accent" />
             </div>
@@ -101,21 +128,37 @@ export function LessonsPreview() {
                 <h3 className="fw-bold text-portal mb-0" style={{ fontSize: "0.875rem" }}>
                   Student view
                 </h3>
-                <span
-                  className="rounded-pill px-2 fw-bold text-portal-faint"
-                  style={{ fontSize: "0.625rem", background: "var(--portal-muted)", paddingTop: "0.2rem", paddingBottom: "0.2rem" }}
-                >
-                  {chapters.length} chapters
-                </span>
+                <div className="d-flex align-items-center gap-2">
+                  <span
+                    className="rounded-pill px-2 fw-bold text-portal-faint"
+                    style={{ fontSize: "0.625rem", background: "var(--portal-muted)", paddingTop: "0.2rem", paddingBottom: "0.2rem" }}
+                  >
+                    {chapters.length} chapters
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setListCollapsed(true)}
+                    aria-label="Collapse chapter list"
+                    className="theme-toggle portal-focus"
+                    style={{ width: "1.75rem", height: "1.75rem" }}
+                  >
+                    <ChevronLeft size={14} style={{ position: "static" }} />
+                  </button>
+                </div>
               </div>
-              <div className="d-grid gap-2">
+              <div className="d-grid gap-2" style={{ animation: "menu-drop 180ms ease-out" }}>
                 {chapters.map((chapter) => {
                   const isSelected = selectedChapter === chapter.id;
                   return (
                     <button
                       type="button"
                       key={chapter.id}
-                      onClick={() => setSelectedChapter(chapter.id)}
+                      onClick={() => {
+                        setSelectedChapter(chapter.id);
+                        if (window.matchMedia("(max-width: 991.98px)").matches) {
+                          setListCollapsed(true);
+                        }
+                      }}
                       className="portal-focus d-flex w-100 align-items-start gap-3 rounded-3 border-0 p-2 text-start"
                       style={{
                         background: isSelected ? "var(--portal-primary-soft)" : "transparent",
@@ -161,7 +204,7 @@ export function LessonsPreview() {
       </div>
 
       {/* Chapter content */}
-      <div className="col-lg-8">
+      <div className={`col-12 ${listCollapsed ? "col-lg" : "col-lg-8"}`}>
         <div className="portal-card overflow-hidden" style={{ minHeight: "32rem" }}>
           {loading ? (
             <div className="d-grid p-5" style={{ placeItems: "center", minHeight: "32rem" }}>
@@ -332,11 +375,7 @@ export function LessonsPreview() {
                             {detail && (
                               <div className="d-grid gap-3 border-top portal-border px-3 pb-3 pt-3">
                                 {detail.blocks.map((block, blockIndex) => (
-                                  <LessonBlockView
-                                    key={blockIndex}
-                                    block={block}
-                                    storageKey={`admin-preview-ch${selectedChapterData.id}-${index}-${blockIndex}`}
-                                  />
+                                  <LessonBlockView key={blockIndex} block={block} />
                                 ))}
                               </div>
                             )}

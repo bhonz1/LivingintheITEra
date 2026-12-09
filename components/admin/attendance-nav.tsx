@@ -4,7 +4,7 @@ import { CalendarCheck, ClipboardList, LayoutGrid, PieChart } from "lucide-react
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const attendanceNav = [
+export const attendanceNav = [
   { label: "Overview", href: "/admin-dashboard/attendance", icon: LayoutGrid },
   { label: "Take attendance", href: "/admin-dashboard/attendance/take", icon: CalendarCheck },
   { label: "Records", href: "/admin-dashboard/attendance/records", icon: ClipboardList },

@@ -192,6 +192,273 @@ const chapter1Lessons: Lesson[] = [
   },
 ];
 
+const chapter2Lessons: Lesson[] = [
+  {
+    title: "Input and Output Devices",
+    blocks: [
+      {
+        type: "text",
+        text: "Businesses use computer systems to record sales, prepare financial reports, manage employee records, and communicate with customers. Understanding a computer's components helps business students choose equipment and software suited to these tasks.",
+      },
+      {
+        type: "prompt",
+        text: "Think about it. What features would matter when choosing a computer for preparing payroll, designing advertisements, or recording daily sales?",
+      },
+      {
+        type: "text",
+        lead: "A computer system",
+        text: "combines hardware and software to carry out tasks. Hardware refers to physical components, while software refers to programs and instructions that tell the hardware what to do.",
+      },
+      {
+        type: "text",
+        lead: "Input devices",
+        text: "enter data and instructions into a computer. Output devices present the results of processing.",
+      },
+      {
+        type: "table",
+        head: ["Device", "Classification", "Connection to BSBA courses"],
+        rows: [
+          ["Keyboard", "Input", "Encode transaction details in accounting exercises."],
+          ["Mouse or touchpad", "Input", "Navigate spreadsheets and business presentations."],
+          ["Barcode scanner", "Input", "Record products sold or received in Operations Management."],
+          ["Microphone", "Input", "Record narration for marketing presentations."],
+          ["Monitor", "Output", "Display financial reports, inventory records, and advertisements."],
+          ["Printer", "Output", "Produce receipts, invoices, and business documents."],
+          ["Speakers", "Output", "Play audio during presentations and online meetings."],
+          ["Touchscreen", "Input and output", "Display product choices and accept selections in a sales system."],
+        ],
+      },
+      {
+        type: "prompt",
+        text: "Discussion question. How does a barcode scanner help a store record sales more efficiently, and what errors could still occur?",
+      },
+    ],
+  },
+  {
+    title: "Processors",
+    blocks: [
+      {
+        type: "text",
+        lead: "The central processing unit (CPU)",
+        text: "executes program instructions. It performs calculations and coordinates many operations within the computer.",
+      },
+      {
+        type: "text",
+        text: "When a student calculates totals in a spreadsheet, the processor executes the instructions needed to produce the results.",
+      },
+      {
+        type: "text",
+        text: "Processor performance depends on factors such as its design, number of cores, clock speed, and cooling. A clock-speed figure alone gives an incomplete basis for comparing different processors.",
+      },
+      {
+        type: "table",
+        head: ["BSBA course", "Example involving the processor"],
+        rows: [
+          ["Financial Management", "Calculate projections and compare financial scenarios."],
+          ["Business Statistics", "Process data and calculate statistical results."],
+          ["Marketing Management", "Edit promotional images or export videos."],
+          ["Operations Management", "Calculate inventory requirements and summarize transactions."],
+        ],
+      },
+      {
+        type: "prompt",
+        text: "Discussion point. Writing a short business letter generally requires less processing work than editing a video or calculating a large spreadsheet.",
+      },
+    ],
+  },
+  {
+    title: "Memory",
+    blocks: [
+      {
+        type: "text",
+        lead: "Random-access memory (RAM)",
+        text: "temporarily holds programs and data that are currently in use. Its contents are normally lost when the computer shuts down.",
+      },
+      {
+        type: "text",
+        text: "A student working with a spreadsheet, a presentation, and several browser tabs needs enough RAM to keep those tasks active. When memory becomes insufficient, the system may move some data to storage, which can slow switching between tasks.",
+      },
+      {
+        type: "text",
+        lead: "BSBA connection.",
+        text: "Students preparing a business plan may use financial spreadsheets, research pages, and presentation software at the same time.",
+      },
+      {
+        type: "prompt",
+        text: "Discussion question. Why might a computer become slower as more applications and browser tabs are opened?",
+      },
+    ],
+  },
+  {
+    title: "Storage",
+    blocks: [
+      {
+        type: "text",
+        lead: "Storage",
+        text: "keeps files, applications, and the operating system for later use, including after the computer shuts down.",
+      },
+      {
+        type: "table",
+        head: ["Storage option", "Characteristics", "Business use"],
+        rows: [
+          ["Solid-state drive (SSD)", "Provides fast access and has no moving mechanical parts.", "Open applications and retrieve business files."],
+          ["Hard disk drive (HDD)", "Uses moving mechanical parts and often offers substantial capacity at a lower cost per unit of storage.", "Keep large collections of records or media files."],
+          ["USB flash drive", "Portable and easy to connect to compatible devices.", "Transfer presentations and documents."],
+          ["Cloud storage", "Keeps files on remote systems accessed through a network.", "Share files and access documents from different locations."],
+        ],
+      },
+      {
+        type: "text",
+        text: "Cloud storage may provide synchronization and offline features depending on the service and settings. Files needed for a presentation should be checked for availability before class.",
+      },
+      {
+        type: "heading",
+        text: "Memory and Storage Compared",
+      },
+      {
+        type: "table",
+        head: ["Basis", "RAM", "Storage"],
+        rows: [
+          ["Main purpose", "Hold programs and data currently in use", "Keep files and programs for later use"],
+          ["After shutdown", "Contents are normally lost", "Saved contents remain"],
+          ["Example", "An open spreadsheet's working data", "The saved spreadsheet file"],
+        ],
+      },
+      {
+        type: "text",
+        lead: "BSBA connection.",
+        text: "Financial records, employee files, and marketing materials need organized storage and suitable backups.",
+      },
+    ],
+  },
+  {
+    title: "Operating Systems and Applications",
+    blocks: [
+      {
+        type: "heading",
+        text: "Operating Systems",
+      },
+      {
+        type: "text",
+        lead: "An operating system (OS)",
+        text: "manages hardware resources and provides services that applications use. Examples include Windows, macOS, Linux, Android, and iOS.",
+      },
+      {
+        type: "text",
+        text: "The operating system:",
+      },
+      {
+        type: "list",
+        items: [
+          "Allocates processor time and memory.",
+          "Organizes files and folders.",
+          "Manages connected devices through device drivers.",
+          "Provides user accounts, permissions, and other security features.",
+          "Enables applications to access hardware and system services.",
+        ],
+      },
+      {
+        type: "text",
+        lead: "BSBA connection.",
+        text: "A business must check that its accounting, payroll, or sales applications work with the chosen operating system.",
+      },
+      {
+        type: "prompt",
+        text: "Discussion question. What problems could arise if a business buys a device before checking whether its required application supports that device's operating system?",
+      },
+      {
+        type: "heading",
+        text: "Applications",
+      },
+      {
+        type: "text",
+        lead: "Application software",
+        text: "helps users perform particular tasks.",
+      },
+      {
+        type: "table",
+        head: ["Application type", "Examples of tasks", "Related BSBA course"],
+        rows: [
+          ["Word processing", "Prepare letters, proposals, and reports", "Business Communication"],
+          ["Spreadsheets", "Calculate budgets and analyze numerical data", "Financial Management and Business Statistics"],
+          ["Presentation software", "Present business plans and research findings", "Entrepreneurship and Marketing Management"],
+          ["Accounting software", "Record transactions and produce accounting reports", "Accounting"],
+          ["Human resource software", "Organize employee records, attendance, and payroll information", "Human Resource Management"],
+          ["Design and video-editing software", "Produce advertisements and promotional content", "Marketing Management"],
+          ["Inventory or point-of-sale software", "Record sales and monitor stock", "Operations Management"],
+        ],
+      },
+      {
+        type: "text",
+        text: "System software, including operating systems and device drivers, supports the computer's operation. Application software performs user tasks.",
+      },
+      {
+        type: "heading",
+        text: "How the Components Work Together",
+      },
+      {
+        type: "text",
+        text: "Consider the preparation of a monthly sales report.",
+      },
+      {
+        type: "table",
+        head: ["Step", "Component involved", "What happens"],
+        rows: [
+          ["1", "Keyboard and mouse", "The user enters sales figures and selects spreadsheet commands."],
+          ["2", "Application", "The spreadsheet interprets entries and provides formulas for calculations."],
+          ["3", "Operating system", "The OS manages the application's access to memory, processing time, files, and devices."],
+          ["4", "Processor and RAM", "The processor executes instructions while RAM holds working data."],
+          ["5", "Monitor", "The calculated report appears on screen."],
+          ["6", "Storage", "The user saves the report for later retrieval."],
+          ["7", "Printer", "The application and OS send the report for printing through the printer driver."],
+        ],
+      },
+      {
+        type: "text",
+        text: "These components cooperate throughout the task, with the operating system continually managing resources.",
+      },
+    ],
+  },
+  {
+    title: "Performance Task — Recommend a Setup",
+    blocks: [
+      {
+        type: "text",
+        text: "In groups of three to four, assign students one user profile.",
+      },
+      {
+        type: "table",
+        head: ["User", "Needs"],
+        rows: [
+          ["BSBA student", "Prepare reports, analyze spreadsheets, create presentations, and bring the device to school."],
+          ["Community store owner", "Record daily sales, monitor inventory, and print receipts from a fixed counter."],
+          ["Small-business marketing assistant", "Create digital posters, edit short videos, and manage customer messages."],
+          ["Community organization secretary", "Prepare minutes and letters, maintain membership records, and present reports during meetings."],
+        ],
+      },
+      {
+        type: "text",
+        text: "Each group submits a one-page recommendation identifying:",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "A suitable device type.",
+          "Necessary input and output devices.",
+          "Suitable processor capability, RAM, and storage.",
+          "A compatible operating system and required application types.",
+          "Reasons connecting each choice to the assigned user's needs.",
+        ],
+      },
+      {
+        type: "text",
+        text: "Groups may use the illustrative setups or propose another setup with a clear justification. No purchase or laboratory session is required.",
+      },
+    ],
+  },
+];
+
 const lessonOverrides: Record<
   number,
   {
@@ -207,6 +474,14 @@ const lessonOverrides: Record<
     lessonDetails: chapter1Lessons,
     essayQuestion:
       "Explain the difference between data and information. Give one example of each from the same digital service.",
+    essayInstruction:
+      "Answer the Question briefly but substantial. Answer in 2-3 sentences only. We encourage you to not use Gen-AI to answer the Question.",
+  },
+  2: {
+    lessons: chapter2Lessons.map((lesson) => lesson.title),
+    lessonDetails: chapter2Lessons,
+    essayQuestion:
+      "How do hardware, operating systems, and application software work together to support business operations and decision-making?",
     essayInstruction:
       "Answer the Question briefly but substantial. Answer in 2-3 sentences only. We encourage you to not use Gen-AI to answer the Question.",
   },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   ArrowUpRight,
   BookOpenCheck,
+  CalendarCheck2,
   CalendarDays,
   ClipboardList,
   Clock,
@@ -43,6 +44,21 @@ interface InquiryRow {
   created_at: string;
 }
 
+interface AttendanceRow {
+  id: number;
+  attendance_date: string;
+  attendance_time: string;
+  status: string;
+  remarks: string | null;
+}
+
+const attendanceStyles: Record<string, { background: string; color: string; border: string }> = {
+  present: { background: "#ecfdf5", color: "#047857", border: "#a7f3d0" },
+  late: { background: "#fffbeb", color: "#b45309", border: "#fde68a" },
+  absent: { background: "#fef2f2", color: "#b91c1c", border: "#fecaca" },
+  excused: { background: "#eff6ff", color: "#1d4ed8", border: "#bfdbfe" },
+};
+
 const formatDate = (value: string | null) =>
   value
     ? new Date(value).toLocaleDateString("en-PH", {
@@ -63,6 +79,14 @@ const formatDateTime = (value: string | null) =>
       })
     : "Never";
 
+const formatTime = (value: string | null) =>
+  value
+    ? new Date(`2000-01-01T${value}`).toLocaleTimeString("en-PH", {
+        hour: "numeric",
+        minute: "2-digit",
+      })
+    : "—";
+
 export default async function StudentDashboardPage() {
   const cookieStore = await cookies();
 
@@ -82,6 +106,7 @@ export default async function StudentDashboardPage() {
 
   let student: StudentRow | null = null;
   let inquiries: InquiryRow[] = [];
+  let attendance: AttendanceRow[] = [];
   if (supabaseUrl && secretKey) {
     const supabase = createClient(supabaseUrl, secretKey, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -102,6 +127,14 @@ export default async function StudentDashboardPage() {
         .limit(20);
       inquiries = (inquiryRows as InquiryRow[] | null) ?? [];
     }
+
+    const { data: attendanceRows } = await supabase
+      .from("attendance")
+      .select("id, attendance_date, attendance_time, status, remarks")
+      .eq("student_id", session.id)
+      .order("attendance_date", { ascending: false })
+      .order("attendance_time", { ascending: false });
+    attendance = (attendanceRows as AttendanceRow[] | null) ?? [];
   }
 
   const name = student?.full_name ?? session.name;
@@ -130,6 +163,21 @@ export default async function StudentDashboardPage() {
     { icon: CalendarDays, label: "Member since", value: formatDate(student?.created_at ?? null) },
     { icon: Clock, label: "Last login", value: formatDateTime(student?.last_login ?? null) },
   ];
+
+  const attendanceTotals: Record<string, number> = { present: 0, late: 0, absent: 0, excused: 0 };
+  for (const record of attendance) {
+    if (record.status in attendanceTotals) {
+      attendanceTotals[record.status] += 1;
+    }
+  }
+  const attendanceRate = attendance.length
+    ? Math.round(((attendanceTotals.present + attendanceTotals.late) / attendance.length) * 100)
+    : null;
+  const attendanceStats = ["present", "late", "absent", "excused"].map((status) => ({
+    status,
+    count: attendanceTotals[status],
+    ...attendanceStyles[status],
+  }));
 
   const quickLinks = [
     { href: "/student-dashboard/course-outline", icon: ScrollText, label: "Course Outline", hint: "Syllabus & schedule" },
@@ -305,7 +353,7 @@ export default async function StudentDashboardPage() {
       </div>
 
       {/* Inquiries */}
-      <div className="portal-card p-4 p-lg-5">
+      <div className="portal-card p-4 p-lg-5 mb-4">
         <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
           <span className="icon-tile" style={{ width: "2.25rem", height: "2.25rem" }}>
             <Inbox size={15} />
@@ -387,6 +435,107 @@ export default async function StudentDashboardPage() {
               </div>
             ))}
           </div>
+        )}
+      </div>
+      {/* Attendance summary */}
+      <div className="portal-card p-4 p-lg-5 mb-4">
+        <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
+          <span className="icon-tile" style={{ width: "2.25rem", height: "2.25rem" }}>
+            <CalendarCheck2 size={15} />
+          </span>
+          <div className="flex-grow-1">
+            <h2 className="fw-bold text-portal mb-0" style={{ fontSize: "0.9375rem" }}>
+              My attendance
+            </h2>
+            <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
+              {attendance.length} session{attendance.length === 1 ? "" : "s"} recorded
+            </p>
+          </div>
+          {attendanceRate !== null && (
+            <span
+              className="rounded-pill px-3 py-1 fw-bold"
+              style={{
+                fontSize: "0.75rem",
+                background: "var(--portal-primary-soft)",
+                color: "var(--portal-primary-dark)",
+                border: "1px solid var(--portal-primary-soft-border)",
+              }}
+            >
+              {attendanceRate}% attendance rate
+            </span>
+          )}
+        </div>
+
+        {attendance.length === 0 ? (
+          <div
+            className="d-flex flex-column align-items-center text-center rounded-3 py-5"
+            style={{ border: "1px dashed var(--portal-border)" }}
+          >
+            <span className="icon-tile mb-3" style={{ width: "2.75rem", height: "2.75rem" }}>
+              <CalendarCheck2 size={20} />
+            </span>
+            <p className="fw-semibold text-portal small mb-1">No attendance yet</p>
+            <p className="text-portal-faint mb-0" style={{ fontSize: "0.75rem" }}>
+              Your attendance records will appear here once logged by your instructor.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="row g-2 mb-4">
+              {attendanceStats.map((stat) => (
+                <div key={stat.status} className="col-6 col-md">
+                  <div
+                    className="rounded-3 p-3 text-center h-100"
+                    style={{ background: stat.background, border: `1px solid ${stat.border}` }}
+                  >
+                    <p className="fw-bold mb-0" style={{ fontSize: "1.375rem", color: stat.color }}>
+                      {stat.count}
+                    </p>
+                    <p
+                      className="mb-0 fw-semibold text-capitalize"
+                      style={{ fontSize: "0.625rem", letterSpacing: "0.08em", color: stat.color }}
+                    >
+                      {stat.status}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div style={{ maxHeight: "18rem", overflowY: "auto" }}>
+              <div className="d-grid">
+                {attendance.map((record) => (
+                  <div
+                    key={record.id}
+                    className="d-flex align-items-center gap-3 py-2"
+                    style={{ borderBottom: "1px solid var(--portal-border)" }}
+                  >
+                    <div className="flex-grow-1" style={{ minWidth: 0 }}>
+                      <p className="fw-semibold text-portal small mb-0">
+                        {formatDate(record.attendance_date)}
+                      </p>
+                      <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
+                        {formatTime(record.attendance_time)}
+                        {record.remarks && record.remarks !== "Not Applicable"
+                          ? ` · ${record.remarks}`
+                          : ""}
+                      </p>
+                    </div>
+                    <span
+                      className="rounded-pill px-2 py-1 fw-semibold text-capitalize flex-shrink-0"
+                      style={{
+                        fontSize: "0.625rem",
+                        background: attendanceStyles[record.status]?.background ?? "var(--portal-muted)",
+                        color: attendanceStyles[record.status]?.color ?? "var(--portal-text-soft)",
+                        border: `1px solid ${attendanceStyles[record.status]?.border ?? "var(--portal-border)"}`,
+                      }}
+                    >
+                      {record.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
         )}
       </div>
     </main>
