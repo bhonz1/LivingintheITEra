@@ -11,6 +11,7 @@ const adminNav = [
   { label: "Dashboard", href: "/admin-dashboard" },
   { label: "Students", href: "/admin-dashboard/students" },
   { label: "Chapters", href: "/admin-dashboard/chapters" },
+  { label: "Lessons", href: "/admin-dashboard/lessons" },
   { label: "Attendance", href: "/admin-dashboard/attendance" },
   { label: "Quizzes", href: "/admin-dashboard/quizzes" },
   { label: "Records", href: "/admin-dashboard/records" },

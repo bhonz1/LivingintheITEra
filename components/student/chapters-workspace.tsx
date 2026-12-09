@@ -114,7 +114,7 @@ function PromptBlock({ text, storageKey }: { text: string; storageKey: string })
   );
 }
 
-function LessonBlockView({ block, storageKey }: { block: LessonBlock; storageKey?: string }) {
+export function LessonBlockView({ block, storageKey }: { block: LessonBlock; storageKey?: string }) {
   if (block.type === "heading") {
     return (
       <p

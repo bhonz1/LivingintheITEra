@@ -8,6 +8,7 @@ import {
   Loader2,
   Pencil,
   Plus,
+  RefreshCw,
   Search,
   Trash2,
   Users,
@@ -161,16 +162,18 @@ export function StudentsManager() {
   const sections = [...new Set(students.map((s) => s.course_section))].sort();
 
   const query = search.trim().toLowerCase();
-  const filtered = students.filter((s) => {
-    const matchesSearch =
-      !query ||
-      s.full_name.toLowerCase().includes(query) ||
-      s.student_number.toLowerCase().includes(query);
-    const matchesSection = sectionFilter === "all" || s.course_section === sectionFilter;
-    const matchesStatus =
-      statusFilter === "all" || (statusFilter === "active") === s.is_active;
-    return matchesSearch && matchesSection && matchesStatus;
-  });
+  const filtered = students
+    .filter((s) => {
+      const matchesSearch =
+        !query ||
+        s.full_name.toLowerCase().includes(query) ||
+        s.student_number.toLowerCase().includes(query);
+      const matchesSection = sectionFilter === "all" || s.course_section === sectionFilter;
+      const matchesStatus =
+        statusFilter === "all" || (statusFilter === "active") === s.is_active;
+      return matchesSearch && matchesSection && matchesStatus;
+    })
+    .sort((a, b) => a.full_name.localeCompare(b.full_name, undefined, { sensitivity: "base" }));
 
   const filteredIds = filtered.map((s) => s.id);
   const allFilteredSelected =
@@ -366,13 +369,24 @@ export function StudentsManager() {
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => { setAdding(true); setEditingId(null); setError(null); }}
-          className="btn btn-portal btn-sm px-3"
-        >
-          <Plus size={14} /> Add student
-        </button>
+        <div className="d-flex gap-2">
+          <button
+            type="button"
+            onClick={() => void load()}
+            disabled={loadState === "loading"}
+            className="btn btn-outline-portal btn-sm px-3"
+            aria-label="Refresh students"
+          >
+            <RefreshCw size={14} className={loadState === "loading" ? "spin" : ""} /> Refresh
+          </button>
+          <button
+            type="button"
+            onClick={() => { setAdding(true); setEditingId(null); setError(null); }}
+            className="btn btn-portal btn-sm px-3"
+          >
+            <Plus size={14} /> Add student
+          </button>
+        </div>
       </div>
 
       {error && <div className="portal-alert-error mt-3" role="alert">{error}</div>}

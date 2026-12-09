@@ -275,7 +275,7 @@ export function TakeAttendance() {
             <table className="table align-middle mb-0">
               <thead>
                 <tr>
-                  {["Student", "Status", "Remarks"].map((head) => (
+                  {["Student ID", "Full Name", "Status", "Remarks"].map((head) => (
                     <th
                       key={head}
                       className="text-portal-faint fw-semibold px-4 py-3"
@@ -291,11 +291,11 @@ export function TakeAttendance() {
                   const current = statuses[student.id] ?? "present";
                   return (
                     <tr key={student.id} className="border-top portal-border">
+                      <td className="px-4 py-3" style={{ whiteSpace: "nowrap" }}>
+                        <span className="text-portal-soft small">{student.student_number}</span>
+                      </td>
                       <td className="px-4 py-3" style={{ minWidth: "12rem" }}>
-                        <p className="fw-semibold text-portal small mb-0">{student.full_name}</p>
-                        <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
-                          {student.student_number}
-                        </p>
+                        <span className="fw-semibold text-portal small">{student.full_name}</span>
                       </td>
                       <td className="px-4 py-3">
                         <div className="d-flex gap-1">
@@ -313,12 +313,11 @@ export function TakeAttendance() {
                                     [student.id]: remarksForStatus(status, prev[student.id]),
                                   }));
                                 }}
-                                className="portal-focus d-grid rounded-circle fw-bold border"
+                                className="portal-focus rounded-pill fw-bold border text-uppercase"
                                 style={{
-                                  width: "2.5rem",
-                                  height: "2.5rem",
-                                  placeItems: "center",
-                                  fontSize: "0.8125rem",
+                                  padding: "0.4rem 0.9rem",
+                                  fontSize: "0.6875rem",
+                                  letterSpacing: "0.04em",
                                   background: active ? style.background : "transparent",
                                   color: active ? style.color : "var(--portal-text-faint)",
                                   borderColor: active ? style.border : "var(--portal-border)",
@@ -327,7 +326,7 @@ export function TakeAttendance() {
                                 aria-label={`${student.full_name}: ${status}`}
                                 aria-pressed={active}
                               >
-                                {status[0].toUpperCase()}
+                                {status}
                               </button>
                             );
                           })}

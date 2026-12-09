@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 const contactInfo = [
-  { icon: Mail, title: "Email", text: "Reach your instructor through your official school email account." },
-  { icon: Clock3, title: "Consultation hours", text: "Visit during posted consultation hours for questions about chapters, activities, or grades." },
-  { icon: MapPin, title: "On campus", text: "See your class schedule for the assigned room and laboratory for this course." },
+  { icon: Mail, title: "Email", text: "vp_gabayanjr@nvsu.edu.ph", href: "mailto:vp_gabayanjr@nvsu.edu.ph" },
+  { icon: MapPin, title: "Office", text: "College of Information Technology Education" },
+  { icon: Clock3, title: "Consultation", text: "To Be Posted" },
 ];
 
 export default function ContactPage() {
@@ -46,7 +46,13 @@ export default function ContactPage() {
                         <div>
                           <h2 className="fs-6 fw-bold text-portal mb-1">{info.title}</h2>
                           <p className="text-portal-soft small mb-0" style={{ lineHeight: 1.7 }}>
-                            {info.text}
+                            {info.href ? (
+                              <a href={info.href} className="text-portal-soft" style={{ textDecoration: "none" }}>
+                                {info.text}
+                              </a>
+                            ) : (
+                              info.text
+                            )}
                           </p>
                         </div>
                       </div>

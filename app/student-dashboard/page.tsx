@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import {
+  ArrowUpRight,
   BookOpenCheck,
+  CalendarDays,
   ClipboardList,
+  Clock,
   FileText,
   GraduationCap,
+  Hash,
+  Inbox,
   Mail,
-  UserRound,
+  ScrollText,
+  Sparkles,
+  Users,
 } from "lucide-react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 import { studentSessionCookieName, verifyStudentSessionValue } from "@/lib/student-session";
+import { InquiryModal } from "@/components/student/inquiry-modal";
 
 export const metadata: Metadata = {
   title: "Student Dashboard",
@@ -25,6 +33,14 @@ interface StudentRow {
   is_active: boolean;
   created_at: string;
   last_login: string | null;
+}
+
+interface InquiryRow {
+  id: number;
+  subject: string;
+  message: string;
+  is_read: boolean;
+  created_at: string;
 }
 
 const formatDate = (value: string | null) =>
@@ -65,6 +81,7 @@ export default async function StudentDashboardPage() {
   const secretKey = process.env.SUPABASE_SECRET_KEY;
 
   let student: StudentRow | null = null;
+  let inquiries: InquiryRow[] = [];
   if (supabaseUrl && secretKey) {
     const supabase = createClient(supabaseUrl, secretKey, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -75,11 +92,22 @@ export default async function StudentDashboardPage() {
       .eq("id", session.id)
       .maybeSingle();
     student = (data as StudentRow | null) ?? null;
+
+    if (student?.email) {
+      const { data: inquiryRows } = await supabase
+        .from("inquiries")
+        .select("id, subject, message, is_read, created_at")
+        .ilike("email", student.email)
+        .order("created_at", { ascending: false })
+        .limit(20);
+      inquiries = (inquiryRows as InquiryRow[] | null) ?? [];
+    }
   }
 
   const name = student?.full_name ?? session.name;
   const studentNumber = student?.student_number ?? session.studentNumber;
   const courseSection = student?.course_section ?? session.courseSection;
+  const firstName = name.split(" ").filter(Boolean)[0] ?? "there";
 
   const initials = name
     .split(" ")
@@ -88,111 +116,278 @@ export default async function StudentDashboardPage() {
     .map((part) => part[0]?.toUpperCase())
     .join("");
 
+  const today = new Date().toLocaleDateString("en-PH", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
   const details = [
-    { label: "Student ID", value: studentNumber || "—" },
-    { label: "Course & Section", value: courseSection || "—" },
-    { label: "Email", value: student?.email ?? "—" },
-    { label: "Member since", value: formatDate(student?.created_at ?? null) },
-    { label: "Last login", value: formatDateTime(student?.last_login ?? null) },
+    { icon: Hash, label: "Student ID", value: studentNumber || "—" },
+    { icon: Users, label: "Course & Section", value: courseSection || "—" },
+    { icon: Mail, label: "Email", value: student?.email ?? "—" },
+    { icon: CalendarDays, label: "Member since", value: formatDate(student?.created_at ?? null) },
+    { icon: Clock, label: "Last login", value: formatDateTime(student?.last_login ?? null) },
   ];
 
   const quickLinks = [
+    { href: "/student-dashboard/course-outline", icon: ScrollText, label: "Course Outline", hint: "Syllabus & schedule" },
     { href: "/student-dashboard/chapters", icon: BookOpenCheck, label: "Chapters", hint: "Readings & activities" },
     { href: "/student-dashboard/quizzes", icon: ClipboardList, label: "Quizzes", hint: "Check your knowledge" },
+    { href: "/student-dashboard/activities", icon: Sparkles, label: "Activities", hint: "Hands-on tasks" },
     { href: "/student-dashboard/records", icon: FileText, label: "Records", hint: "Essay & quiz results" },
-    { href: "/student-dashboard/profile", icon: UserRound, label: "Profile", hint: "Edit account details" },
   ];
 
   return (
-    <main className="container px-3 px-lg-4 py-5" style={{ maxWidth: "860px" }}>
-      <div className="portal-card p-4 p-lg-5 mb-4">
-        <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-4">
+    <main className="container px-3 px-lg-4 py-5" style={{ maxWidth: "1100px" }}>
+      {/* Welcome banner */}
+      <div className="portal-card position-relative overflow-hidden p-4 p-lg-5 mb-4">
+        <div
+          aria-hidden="true"
+          className="position-absolute rounded-circle"
+          style={{
+            top: "-9rem",
+            right: "-7rem",
+            width: "22rem",
+            height: "22rem",
+            background: "radial-gradient(circle, rgba(249,115,22,.16), transparent 65%)",
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="position-absolute rounded-circle"
+          style={{
+            bottom: "-10rem",
+            left: "30%",
+            width: "18rem",
+            height: "18rem",
+            background: "radial-gradient(circle, rgba(245,158,11,.1), transparent 65%)",
+            pointerEvents: "none",
+          }}
+        />
+        <div className="position-relative d-flex flex-column flex-md-row align-items-md-center gap-4">
           <span
-            className="d-grid rounded-circle fw-bold flex-shrink-0 mx-auto mx-sm-0"
+            className="d-grid rounded-4 fw-bold flex-shrink-0 mx-auto mx-md-0"
             style={{
               width: "5rem",
               height: "5rem",
               placeItems: "center",
-              background: "var(--portal-primary)",
+              background: "linear-gradient(135deg, #f97316, #c2410c)",
               color: "#fff",
               fontSize: "1.5rem",
               letterSpacing: "0.02em",
+              boxShadow: "0 12px 28px rgba(234, 88, 12, 0.28)",
             }}
           >
-            {initials || <GraduationCap size={26} />}
+            {initials || <GraduationCap size={28} />}
           </span>
-          <div className="text-center text-sm-start flex-grow-1">
-            <p className="section-label mb-1">Student profile</p>
-            <h1 className="fs-3 fw-bold text-portal mb-1">{name}</h1>
-            <p className="text-portal-soft small mb-2">
-              {courseSection || "No section assigned"}
+          <div className="text-center text-md-start flex-grow-1">
+            <p className="section-label mb-2 justify-content-center justify-content-md-start">
+              Student portal
             </p>
-            <span
-              className="d-inline-block rounded-pill px-3 py-1 fw-bold"
-              style={{
-                fontSize: "0.6875rem",
-                background: student?.is_active === false
-                  ? "rgba(220,38,38,.1)"
-                  : "rgba(34,197,94,.12)",
-                color: student?.is_active === false ? "#dc2626" : "#16a34a",
-                border: `1px solid ${student?.is_active === false ? "rgba(220,38,38,.25)" : "rgba(34,197,94,.3)"}`,
-              }}
-            >
-              {student?.is_active === false ? "Account inactive" : "Account active"}
-            </span>
+            <h1 className="section-title fs-2 mb-1">Welcome back, {firstName}</h1>
+            <p className="text-portal-soft small mb-0">
+              {today}
+              {courseSection ? ` · ${courseSection}` : ""}
+            </p>
           </div>
-        </div>
-
-        <hr className="portal-border my-4" />
-
-        <div className="row g-3">
-          {details.map((detail) => (
-            <div key={detail.label} className="col-12 col-sm-6">
-              <div className="portal-muted rounded-3 p-3 h-100">
-                <p
-                  className="text-portal-faint mb-1"
-                  style={{ fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em" }}
-                >
-                  {detail.label}
-                </p>
-                <p className="fw-semibold text-portal small mb-0" style={{ wordBreak: "break-word" }}>
-                  {detail.label === "Email" ? (
-                    <span className="d-inline-flex align-items-center gap-1">
-                      <Mail size={12} className="text-portal-faint" />
-                      {detail.value}
-                    </span>
-                  ) : (
-                    detail.value
-                  )}
-                </p>
-              </div>
-            </div>
-          ))}
+          <span
+            className="d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 fw-bold flex-shrink-0 mx-auto mx-md-0"
+            style={{
+              fontSize: "0.6875rem",
+              background:
+                student?.is_active === false ? "rgba(220,38,38,.1)" : "rgba(34,197,94,.12)",
+              color: student?.is_active === false ? "#dc2626" : "#16a34a",
+              border: `1px solid ${
+                student?.is_active === false ? "rgba(220,38,38,.25)" : "rgba(34,197,94,.3)"
+              }`,
+            }}
+          >
+            <span
+              className="rounded-circle"
+              style={{
+                width: "0.375rem",
+                height: "0.375rem",
+                background: student?.is_active === false ? "#dc2626" : "#16a34a",
+              }}
+            />
+            {student?.is_active === false ? "Account inactive" : "Account active"}
+          </span>
         </div>
       </div>
 
-      <div className="row g-3">
-        {quickLinks.map((link) => {
-          const Icon = link.icon;
-          return (
-            <div key={link.href} className="col-6 col-md-3">
-              <Link
-                href={link.href}
-                className="portal-card portal-card-hover d-flex flex-column align-items-center text-center p-4 h-100 text-decoration-none"
-              >
-                <span className="icon-tile" style={{ width: "2.75rem", height: "2.75rem" }}>
-                  <Icon size={20} />
-                </span>
-                <p className="fw-bold text-portal mb-0 mt-3" style={{ fontSize: "0.875rem" }}>
-                  {link.label}
+      {/* Quick access + account details */}
+      <div className="row g-4 mb-4">
+        <div className="col-lg-8">
+          <p className="section-label mb-3">Quick access</p>
+          <div className="row g-3">
+            {quickLinks.map((link) => {
+              const Icon = link.icon;
+              return (
+                <div key={link.href} className="col-12 col-sm-6">
+                  <Link
+                    href={link.href}
+                    className="portal-card portal-card-hover d-flex align-items-center gap-3 p-3 h-100"
+                  >
+                    <span
+                      className="icon-tile flex-shrink-0"
+                      style={{ width: "2.75rem", height: "2.75rem" }}
+                    >
+                      <Icon size={18} />
+                    </span>
+                    <div className="flex-grow-1 min-w-0">
+                      <p className="fw-bold text-portal mb-0" style={{ fontSize: "0.875rem" }}>
+                        {link.label}
+                      </p>
+                      <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
+                        {link.hint}
+                      </p>
+                    </div>
+                    <ArrowUpRight size={15} className="text-portal-faint flex-shrink-0" />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="col-lg-4">
+          <div className="portal-card p-4 h-100">
+            <h2 className="fw-bold text-portal mb-3" style={{ fontSize: "0.875rem" }}>
+              Account details
+            </h2>
+            <div className="d-grid gap-3">
+              {details.map((detail) => {
+                const Icon = detail.icon;
+                return (
+                  <div key={detail.label} className="d-flex align-items-center gap-3">
+                    <span
+                      className="icon-tile flex-shrink-0"
+                      style={{ width: "2.25rem", height: "2.25rem" }}
+                    >
+                      <Icon size={14} />
+                    </span>
+                    <div className="flex-grow-1" style={{ minWidth: 0 }}>
+                      <p
+                        className="text-portal-faint mb-0"
+                        style={{
+                          fontSize: "0.625rem",
+                          textTransform: "uppercase",
+                          letterSpacing: "0.08em",
+                        }}
+                      >
+                        {detail.label}
+                      </p>
+                      <p
+                        className="fw-semibold text-portal small mb-0 text-truncate"
+                        title={detail.value}
+                      >
+                        {detail.value}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <hr className="portal-border my-4" />
+            <Link
+              href="/student-dashboard/profile"
+              className="d-inline-flex align-items-center gap-1 fw-semibold text-accent text-decoration-none"
+              style={{ fontSize: "0.8125rem" }}
+            >
+              Manage profile
+              <ArrowUpRight size={13} />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Inquiries */}
+      <div className="portal-card p-4 p-lg-5">
+        <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
+          <span className="icon-tile" style={{ width: "2.25rem", height: "2.25rem" }}>
+            <Inbox size={15} />
+          </span>
+          <div className="flex-grow-1">
+            <h2 className="fw-bold text-portal mb-0" style={{ fontSize: "0.9375rem" }}>
+              Your inquiries
+            </h2>
+            <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
+              Messages you&apos;ve sent through the contact form
+            </p>
+          </div>
+          {inquiries.length > 0 && (
+            <span
+              className="rounded-pill px-2 py-1 fw-bold"
+              style={{
+                fontSize: "0.6875rem",
+                background: "var(--portal-primary-soft)",
+                color: "var(--portal-primary-dark)",
+                border: "1px solid var(--portal-primary-soft-border)",
+              }}
+            >
+              {inquiries.length}
+            </span>
+          )}
+          <InquiryModal name={name} email={student?.email ?? ""} />
+        </div>
+
+        {inquiries.length === 0 ? (
+          <div
+            className="d-flex flex-column align-items-center text-center rounded-3 py-5"
+            style={{ border: "1px dashed var(--portal-border)" }}
+          >
+            <span className="icon-tile mb-3" style={{ width: "2.75rem", height: "2.75rem" }}>
+              <Inbox size={20} />
+            </span>
+            <p className="fw-semibold text-portal small mb-1">No inquiries yet</p>
+            <p className="text-portal-faint mb-0" style={{ fontSize: "0.75rem" }}>
+              Messages you send through the contact form will appear here.
+            </p>
+          </div>
+        ) : (
+          <div className="d-grid gap-2">
+            {inquiries.map((inquiry) => (
+              <div key={inquiry.id} className="portal-muted rounded-3 p-3">
+                <div className="d-flex align-items-start justify-content-between gap-3">
+                  <p className="fw-semibold text-portal small mb-0">{inquiry.subject}</p>
+                  <span
+                    className="d-inline-block rounded-pill px-2 fw-bold flex-shrink-0"
+                    style={{
+                      fontSize: "0.625rem",
+                      background: inquiry.is_read
+                        ? "rgba(34,197,94,.12)"
+                        : "var(--portal-primary-soft)",
+                      color: inquiry.is_read ? "#16a34a" : "var(--portal-primary-dark)",
+                      border: `1px solid ${
+                        inquiry.is_read ? "rgba(34,197,94,.3)" : "var(--portal-primary-soft-border)"
+                      }`,
+                    }}
+                  >
+                    {inquiry.is_read ? "Seen by admin" : "Sent"}
+                  </span>
+                </div>
+                <p
+                  className="text-portal-soft small mb-1 mt-1"
+                  style={{
+                    lineHeight: 1.6,
+                    display: "-webkit-box",
+                    WebkitLineClamp: 2,
+                    WebkitBoxOrient: "vertical",
+                    overflow: "hidden",
+                  }}
+                >
+                  {inquiry.message}
                 </p>
                 <p className="text-portal-faint mb-0" style={{ fontSize: "0.6875rem" }}>
-                  {link.hint}
+                  {formatDateTime(inquiry.created_at)}
                 </p>
-              </Link>
-            </div>
-          );
-        })}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </main>
   );
